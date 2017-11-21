@@ -1,1 +1,3 @@
-* SDK Arch
+* HOME
+* Getting Started
+* How To Use
