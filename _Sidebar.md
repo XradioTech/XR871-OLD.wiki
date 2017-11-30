@@ -9,7 +9,7 @@
 # Communication
 
 * FAQ
-* Ask a question
+* [Ask a question](https://github.com/XradioTech/XR871/issues/new)
 * Submit an issue
 * Open a pull request
 
