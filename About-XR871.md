@@ -52,14 +52,14 @@ _XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和�
     * 2 Two Wire Interface Controllers for Camera module and some other sensors control / 2路IIC接口
     * 1 IR receiver and 1 IR transmitter / 红外收发控制器
 * WLAN Subsystem / WLAN子系统
-    * 802.11b/g/n Radio, Baseband, Medium Access Control(MAC) 
-    * Embedded TCP/IP Stack
-    * Station, AP Modes
-    * SmartConfig Technology for Autonomous and Fast WIFI Connections
-    * Security support for WEP, WPA/WPA2 personal, WPS2.0
-    * Industry-Standard BSD Socket Application Programming Interfaces (APIs)
-* Miscellaneous
-    * Integrates 2Kbit eFuse to store device specific information and RF calibration data
+    * 802.11b/g/n Radio, Baseband, Medium Access Control(MAC) / 集成802.11b/g/n射频，基带和MAC实现
+    * Embedded TCP/IP Stack / 实现内嵌TCP/IP协议栈
+    * Station, AP Modes / 支持STATION， HOSTAP模式
+    * SmartConfig Technology for Autonomous and Fast WIFI Connections / 支持smartconfig快速配网功能
+    * Security support for WEP, WPA/WPA2 personal, WPS2.0 / 支持WEP，WPA和WPA2模式
+    * Industry-Standard BSD Socket Application Programming Interfaces (APIs) / 支持BSD接口
+* Miscellaneous / 其他
+    * Integrates 2Kbit eFuse to store device specific information and RF calibration data / 支持2Kbits efuse用来存储RF和用户定义信息
 
 -----
 ## XR871-Memory-Alignment
