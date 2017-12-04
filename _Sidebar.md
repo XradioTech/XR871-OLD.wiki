@@ -4,7 +4,7 @@
 
 # Developer Guide
 
-* Setup the Develop Environment
+* Setup the Build Environment
 
 # Communication
 
