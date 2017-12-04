@@ -1,6 +1,6 @@
 -----
 ## 目录
-* [XR871 Overview](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-overview)
+* [XR871 Overview](#xr871-overview)
 * [XR871 Features](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-features)
 * [XR871 Memory Alignment](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-memory-alignment)
 -----
