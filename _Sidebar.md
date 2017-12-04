@@ -1,6 +1,6 @@
 # Getting Started
 
-* [Getting Started with XR871](https://github.com/XradioTech/XR871/wiki/Getting-Started)
+* [About XR871](https://github.com/XradioTech/XR871/wiki/About-XR871)
 
 # Developer Guide
 
