@@ -4,7 +4,7 @@
 * [XR871 Features](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-features)
 * [XR871 Memory Alignment](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-memory-alignment)
 -----
-## XR871-Overview
+## XR871 Overview
 XR871 is a highly integrated low-power WLAN Microcontroller System-on-Chip (SOC) solution designed for Internet of Things (IoT), Wearable equipment, Machine-to-Machine (M2M), Home automation, Cloud Connectivity and Smart Energy applications.
 
 _XR871是一款高集成度低功耗WLAN微控制器SOC解决方案，它可以广泛用于物联网（Internet of Things），可穿戴设备，智能家居，云链接和各种智能应用_
@@ -62,5 +62,5 @@ _XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和�
     * Integrates 2Kbit eFuse to store device specific information and RF calibration data / 支持2Kbits efuse用来存储RF和用户定义信息
 
 -----
-## XR871-Memory-Alignment
+## XR871 Memory Alignment
 
