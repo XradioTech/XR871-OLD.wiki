@@ -1,8 +1,8 @@
 -----
 ## 目录
 * [XR871 Overview](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-overview)
-* [XR871 Features](https://github.com/XradioTech/XR871/wiki/About-XR871#XR871-Features)
-* [XR871 Memory Alignment](https://github.com/XradioTech/XR871/wiki/About-XR871#XR871-Memory-Alignment)
+* [XR871 Features](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-features)
+* [XR871 Memory Alignment](https://github.com/XradioTech/XR871/wiki/About-XR871#XR871-memory-alignment)
 -----
 ## XR871-Overview
 XR871 is a highly integrated low-power WLAN Microcontroller System-on-Chip (SOC) solution designed for Internet of Things (IoT), Wearable equipment, Machine-to-Machine (M2M), Home automation, Cloud Connectivity and Smart Energy applications.
@@ -22,7 +22,7 @@ The SoC is designed for low-power operation and there is a separate power manage
 _XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和时钟域的设计让各子系统能够独立运作或关闭，应用和网络子系统能够单独的进入低功耗状态以满足各种应用场景_
 
 -----
-## XR871-Features
+## XR871 Features
 * Package / 封装
     * 6x6 52-pin QFN package
 * Power Management and Clock Source / 电源时钟
