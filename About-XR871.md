@@ -1,6 +1,6 @@
 -----
 ## 目录
-* [XR871 Overview](#XR871-Overview)
+* [XR871 Overview](#0XR871-Overview)
 * [XR871 Features](#XR871-Features)
 * [XR871 Memory Alignment](#XR871-Memory-Alignment)
 -----
@@ -51,6 +51,15 @@ _XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和�
     * 1 SD/MMC/SDIO Controller for external storage / 1路SD/MMC接口
     * 2 Two Wire Interface Controllers for Camera module and some other sensors control / 2路IIC接口
     * 1 IR receiver and 1 IR transmitter / 红外收发控制器
+* WLAN Subsystem / WLAN子系统
+    * 802.11b/g/n Radio, Baseband, Medium Access Control(MAC) 
+    * Embedded TCP/IP Stack
+    * Station, AP Modes
+    * SmartConfig Technology for Autonomous and Fast WIFI Connections
+    * Security support for WEP, WPA/WPA2 personal, WPS2.0
+    * Industry-Standard BSD Socket Application Programming Interfaces (APIs)
+* Miscellaneous
+    * Integrates 2Kbit eFuse to store device specific information and RF calibration data
 
 -----
 ## XR871-Memory-Alignment
