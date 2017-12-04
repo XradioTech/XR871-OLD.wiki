@@ -23,15 +23,34 @@ _XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和�
 
 -----
 ## XR871-Features
-* Package
+* Package / 封装
     * 6x6 52-pin QFN package
-* Power Management and Clock Source
-    * Integrate high efficiency power management unit with single 2.7-5.5V power supply input.（集成高效率电源管理单元，支持2.7-5.5V单电源输入）
-    * Integrated DC-DC and LDOs for internal power supply（内部集成DCDC和多路LDO）
-    * Separate power switches for CPU, RAM and peripherals（为CPU，RAM和外设提供独立电源）
-    * 24/26/40/52MHz source crystal clock support（支持外部24/26/40/52MHz的晶振）
-    * 32KHz OSC and RC clock support (XR871GT)（XR871GT支持外部32768晶振和内部RC振荡器）
-    * 32KHz RC clock support (XR871ET)（XR871ET支持内部RC振荡器）
+* Power Management and Clock Source / 电源时钟
+    * Integrate high efficiency power management unit with single 2.7-5.5V power supply input. / 集成高效率电源管理单元，支持2.7-5.5V单电源输入
+    * Integrated DC-DC and LDOs for internal power supply / 内部集成DCDC和多路LDO
+    * Separate power switches for CPU, RAM and peripherals / 为CPU，RAM和外设提供独立电源
+    * 24/26/40/52MHz source crystal clock support / 支持外部24/26/40/52MHz的晶振
+    * 32KHz OSC and RC clock support (XR871GT) / XR871GT支持外部32768晶振和内部RC振荡器
+    * 32KHz RC clock support (XR871ET) / XR871ET支持内部RC振荡器
+* Application Micro-controller Subsystem / 应用子系统
+    * ARM Cortex-M4F, up to 192MHz / ARM Cortex-M4F，最高192MHz
+    * Embedded 448KB SRAM and 64KB ROM / 集成448KB SRAM
+    * Supports external SPI flash with QSPI mode and eXecute In Place (XIP) on flash / 支持QSPI和XIP扩展
+    * Flash cache for XIP mode / 支持FLASH CACHE
+    * Supports Secure Boot / 支持安全启动
+    * Hardware Crypto Engine for Advanced Security, Including AES, DES/3DES, SHA2/MD5, CRC / 硬件加解密引擎，支持多种算法
+    * 8-channels General Direct Memory Access(DMA) channels / 8个通用DMA通道
+    * 2 Universal Asynchronous Receivers and Transmitters (UART) / 2个UART控制器
+    * 2 Serial Peripheral Interface (SPI, boot & Application) with multi Chip-Select / 2个SPI控制器
+    * 2 General Timers, 2 alarm Timers, 1 RTC and 1 watch dog / 1个通用TIMER，支持RTC和看门狗
+    * 8 PWM and Event Capture Controllers / 8路PWM通道，支持输入捕捉
+    * 8 channels 12-bit accuracy ADC / 8路12bit ADC
+    * 1 Camera Serial Interface (CSI) / 支持摄像头接口CSI
+    * 1 Digital Audio Controller supports PCM and IIS protocol / 支持PCM/IIS音频接口
+    * 1 Digital Microphone Controller / 支持数字麦克风
+    * 1 SD/MMC/SDIO Controller for external storage / 1路SD/MMC接口
+    * 2 Two Wire Interface Controllers for Camera module and some other sensors control / 2路IIC接口
+    * 1 IR receiver and 1 IR transmitter / 红外收发控制器
 
 -----
 ## XR871-Memory-Alignment
