@@ -23,16 +23,16 @@ _XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和�
 
 -----
 ## XR871 Features
-* Package / 封装
+* **Package / 封装**
     * 6x6 52-pin QFN package
-* Power Management and Clock Source / 电源时钟
+* **Power Management and Clock Source / 电源时钟**
     * Integrate high efficiency power management unit with single 2.7-5.5V power supply input. / 集成高效率电源管理单元，支持2.7-5.5V单电源输入
     * Integrated DC-DC and LDOs for internal power supply / 内部集成DCDC和多路LDO
     * Separate power switches for CPU, RAM and peripherals / 为CPU，RAM和外设提供独立电源
     * 24/26/40/52MHz source crystal clock support / 支持外部24/26/40/52MHz的晶振
     * 32KHz OSC and RC clock support (XR871GT) / XR871GT支持外部32768晶振和内部RC振荡器
     * 32KHz RC clock support (XR871ET) / XR871ET支持内部RC振荡器
-* Application Micro-controller Subsystem / 应用子系统
+* **Application Micro-controller Subsystem / 应用子系统**
     * ARM Cortex-M4F, up to 192MHz / ARM Cortex-M4F，最高192MHz
     * Embedded 448KB SRAM and 64KB ROM / 集成448KB SRAM
     * Supports external SPI flash with QSPI mode and eXecute In Place (XIP) on flash / 支持QSPI和XIP扩展
@@ -51,14 +51,14 @@ _XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和�
     * 1 SD/MMC/SDIO Controller for external storage / 1路SD/MMC接口
     * 2 Two Wire Interface Controllers for Camera module and some other sensors control / 2路IIC接口
     * 1 IR receiver and 1 IR transmitter / 红外收发控制器
-* WLAN Subsystem / WLAN子系统
+* **WLAN Subsystem / WLAN子系统**
     * 802.11b/g/n Radio, Baseband, Medium Access Control(MAC) / 集成802.11b/g/n射频，基带和MAC实现
     * Embedded TCP/IP Stack / 实现内嵌TCP/IP协议栈
     * Station, AP Modes / 支持STATION， HOSTAP模式
     * SmartConfig Technology for Autonomous and Fast WIFI Connections / 支持smartconfig快速配网功能
     * Security support for WEP, WPA/WPA2 personal, WPS2.0 / 支持WEP，WPA和WPA2模式
     * Industry-Standard BSD Socket Application Programming Interfaces (APIs) / 支持BSD接口
-* Miscellaneous / 其他
+* **Miscellaneous / 其他**
     * Integrates 2Kbit eFuse to store device specific information and RF calibration data / 支持2Kbits efuse用来存储RF和用户定义信息
 
 -----
