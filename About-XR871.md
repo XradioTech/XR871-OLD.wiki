@@ -2,6 +2,7 @@
 ## Content
 * [XR871 Overview](#xr871-overview)
 * [XR871 Features](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-features)
+* [XR871 Block Diagram](https://github.com/XradioTech/XR871/wiki/About-XR871#block-diagram)
 * [XR871 Memory Alignment](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-memory-alignment)
 -----
 ## XR871 Overview
@@ -92,6 +93,9 @@ XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和时
     * Integrates 2Kbit eFuse to store device specific information and RF calibration data  
       支持2Kbits efuse用来存储RF和用户定义信息
 
+-----
+## XR871 Block Diagram
+![XR871-block-diagram](https://github.com/XradioTech/XR871/wiki/images/xr871-block-diagram.png)
 -----
 ## XR871 Memory Alignment
 ![XR871-memory-alignment](https://github.com/XradioTech/XR871/wiki/images/xr871-memory-alignment.png)
