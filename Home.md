@@ -6,6 +6,9 @@ Welcome to the XR871 wiki!
 * [About XR871 Common Tools](https://github.com/XradioTech/XR871/wiki/About-XR871-common-tools)
 # Developer Guide
 * [Setup the Build Environment](https://github.com/XradioTech/XR871/wiki/Setup-the-Build-Environment)
+* [Create a New Project](https://github.com/XradioTech/XR871/wiki/create-a-new-project)
+* [Application Develop Guide](https://github.com/XradioTech/XR871/wiki/application-develop-guide)
+* [Driver Develop Guide](https://github.com/XradioTech/XR871/wiki/application-develop-guide)
 # Communication
 * [FAQ](https://github.com/XradioTech/XR871/wiki/FAQ)
 * [Ask a question](https://github.com/XradioTech/XR871/issues/new)
