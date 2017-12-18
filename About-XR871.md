@@ -2,7 +2,7 @@
 ## Content
 * [XR871 Overview](#xr871-overview)
 * [XR871 Features](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-features)
-* [XR871 Block Diagram](https://github.com/XradioTech/XR871/wiki/About-XR871#block-diagram)
+* [XR871 Block Diagram](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-block-diagram)
 * [XR871 Memory Alignment](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-memory-alignment)
 -----
 ## XR871 Overview
