@@ -14,6 +14,7 @@
     * [FLASH Develop Guide](https://github.com/XradioTech/XR871/wiki/flash-develop-guide)
     * [AT-Command Develop Guide](https://github.com/XradioTech/XR871/wiki/atcmd-develop-guide)
     * [Console Develop Guide](https://github.com/XradioTech/XR871/wiki/console-develop-guide)
+    * [Console Command Set Guide](https://github.com/XradioTech/XR871/wiki/console-cmd-set-guide)
     * [EFPG Develop Guide](https://github.com/XradioTech/XR871/wiki/efpg-develop-guide)
     * [FDCM Develop Guide](https://github.com/XradioTech/XR871/wiki/fdcm-develop-guide)
     * [HTTP Develop Guide](https://github.com/XradioTech/XR871/wiki/http-develop-guide)
