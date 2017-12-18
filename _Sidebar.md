@@ -4,6 +4,8 @@
 
 # Developer Guide
 * [Setup the Build Environment](https://github.com/XradioTech/XR871/wiki/setup-the-build-environment)
+    * [On Windows](https://github.com/XradioTech/XR871/wiki/on-windows)
+    * [On UNIX](https://github.com/XradioTech/XR871/wiki/on-unix)
 * [Create a New Project](https://github.com/XradioTech/XR871/wiki/create-a-new-project)
 * [Application Developer Guide](https://github.com/XradioTech/XR871/wiki/application-develop-guide)
     * [WiFi Developer Guide](https://github.com/XradioTech/XR871/wiki/wifi-develop-guide)
