@@ -95,7 +95,7 @@ XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和时
 
 -----
 ## XR871 Block Diagram
-![XR871-block-diagram](https://github.com/XradioTech/XR871/wiki/images/xr871-block-diagram.png)
+![xr871-block-diagram](https://github.com/XradioTech/XR871/wiki/images/xr871-block-diagram.png)
 -----
 ## XR871 Memory Alignment
 ![XR871-memory-alignment](https://github.com/XradioTech/XR871/wiki/images/xr871-memory-alignment.png)
