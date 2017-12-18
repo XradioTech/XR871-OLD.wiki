@@ -2,8 +2,7 @@
 
 * [About XR871](https://github.com/XradioTech/XR871/wiki/About-XR871)
 
-# [Developer Guide](https://github.com/XradioTech/XR871/wiki/develop-guide)
-
+# Developer Guide
 * [Setup the Build Environment](https://github.com/XradioTech/XR871/wiki/setup-the-build-environment)
 * [Create a New Project](https://github.com/XradioTech/XR871/wiki/create-a-new-project)
 * [Application Develop Guide](https://github.com/XradioTech/XR871/wiki/application-develop-guide)
