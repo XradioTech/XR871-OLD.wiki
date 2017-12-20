@@ -5,6 +5,7 @@
 * [XR871 Block Diagram](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-block-diagram)
 * [XR871 Memory Alignment](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-memory-alignment)
 * [XR871 Pin Multiplexing](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871-pin-multiplexing)
+* [XR871GT and XR871ET](https://github.com/XradioTech/XR871/wiki/About-XR871#xr871gt-and-xr871et)
 -----
 ## XR871 Overview
 XR871 is a highly integrated low-power WLAN Microcontroller System-on-Chip (SOC) solution designed for Internet of Things (IoT), Wearable equipment, Machine-to-Machine (M2M), Home automation, Cloud Connectivity and Smart Energy applications.
@@ -103,3 +104,6 @@ XR871集成一个独立的PMU单元来实现低功耗管理，多电源域和时
 -----
 ## XR871 Pin Multiplexing
 ![XR871-gpio](https://github.com/XradioTech/XR871/wiki/images/xr871-gpio.png)
+-----
+## XR871GT and XR871ET
+![XR871-gpio](https://github.com/XradioTech/XR871/wiki/images/xr871gt-xr871et.png)
