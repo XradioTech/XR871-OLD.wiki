@@ -9,7 +9,6 @@ It is strongly recommended that you install the git tool and use it to clone the
 ```
 git clone https://github.com/XradioTech/XR871.git
 ```
-https://github.com/XradioTech/XR871/wiki/images/xr871-repo.png
 -----
 ## XR871 Repo Tree
 ```
