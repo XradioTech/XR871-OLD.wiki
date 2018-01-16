@@ -1,3 +1,17 @@
+-----
+## Content
+* [XR871 REPO Download](#xr871-repo-download)
+* [XR871 REPO Tree](#xr871-repo-tree)
+-----
+## XR871 Repo Download
+It is strongly recommended that you install the git tool and use it to clone the whole repository of XR871 SDK.  
+强烈推荐您安装Git工具并用它来下载XR871 SDK仓库
+```
+git clone https://github.com/XradioTech/XR871.git
+```
+https://github.com/XradioTech/XR871/wiki/images/xr871-repo.png
+-----
+## XR871 Repo Tree
 ```
 .
 |-- 01_MCU                                            --- information for XR871
