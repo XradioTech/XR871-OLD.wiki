@@ -26,13 +26,16 @@
   CC_DIR := ~/tools/gcc-arm-none-eabi-4_9-2015q2/bin
 ```
 -----
-## On Linux (Ubuntu)
-### 1. Download the toolchain / 下载安装工具链
+## On Linux
+### 1. Select a Linux Platfrom / 选择Linux开发平台
+  * Ubuntu is recommended  
+    推荐使用Ubuntu平台
+### 2. Download the toolchain / 下载安装工具链
   * Download the [ARM GCC Toolchain for Linux](https://launchpad.net/gcc-arm-embedded/4.9/4.9-2015-q2-update/+download/gcc-arm-none-eabi-4_9-2015q2-20150609-linux.tar.bz2).   
     下载[ARM GCC工具链Linux压缩包](https://launchpad.net/gcc-arm-embedded/4.9/4.9-2015-q2-update/+download/gcc-arm-none-eabi-4_9-2015q2-20150609-linux.tar.bz2).
   * decompress the package  
     解压缩该工具包
-### 2. Setup the Build Environment / 设置编译环境
+### 3. Setup the Build Environment / 设置编译环境
   * Download the XR871SDK Repository from github (git clone https://github.com/XradioTech/XR871.git)  
     从github上下载XR871SDK仓库
   * modify the 03_SDK/xr871sdk/gcc.mk and set the variable CC_DIR to config the toolchain path  
