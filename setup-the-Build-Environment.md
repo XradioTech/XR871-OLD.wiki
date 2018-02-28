@@ -17,6 +17,6 @@
     下载[ARM GCC工具链安装文件](https://launchpad.net/gcc-arm-embedded/4.9/4.9-2015-q2-update/+download/gcc-arm-none-eabi-4_9-2015q2-20150609-win32.exe).
   * Run "gcc-arm-none-eabi-4_9-2015q2-20150609-win32.exe" to install the compiler  
     运行安装文件安装工具链
-### 4. Setup the Build Environment / 设置编译环境
+### 3. Setup the Build Environment / 设置编译环境
   * 
  
