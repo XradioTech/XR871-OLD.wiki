@@ -12,4 +12,11 @@
   * Select packages we want to install(**make, git, wget, binutils， vim，etc.**)  
     选择想要安装的工具包（**make, git, wget, binutils， vim**等）  
     ![xcygwin-select-tools](https://github.com/XradioTech/XR871/wiki/images/cygwin-select-tools.png)
+### 2. Download the toolchain / 下载安装工具链
+  * Download the [ARM GCC Toolchain](https://launchpad.net/gcc-arm-embedded/4.9/4.9-2015-q2-update/+download/gcc-arm-none-eabi-4_9-2015q2-20150609-win32.exe).   
+    下载[ARM GCC工具链安装文件](https://launchpad.net/gcc-arm-embedded/4.9/4.9-2015-q2-update/+download/gcc-arm-none-eabi-4_9-2015q2-20150609-win32.exe).
+  * Run "gcc-arm-none-eabi-4_9-2015q2-20150609-win32.exe" to install the compiler  
+    运行安装文件安装工具链
+### 4. Setup the Build Environment / 设置编译环境
+  * 
  
