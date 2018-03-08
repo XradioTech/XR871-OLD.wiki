@@ -36,7 +36,7 @@
 
 # Communication
 
-* FAQ
+* [FAQ](https://github.com/XradioTech/XR871/wiki/FAQ)
 * [Ask a question](https://github.com/XradioTech/XR871/issues/new)
 * Submit an issue
 * Open a pull request
