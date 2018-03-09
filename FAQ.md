@@ -9,4 +9,4 @@
 ## Questions for configuring the project
 ----
 ## Questions for the errors in run-time system
-* [Q: How to debug CPU exceptions?](https://github.com/XradioTech/XR871/wiki/FAQ/how-to-debug-cpu-exceptions.md)
+* [Q: How to debug CPU exceptions?](https://github.com/XradioTech/XR871/wiki/FAQ/how-to-debug-cpu-exceptions)
