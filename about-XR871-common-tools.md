@@ -4,7 +4,7 @@
 * [efuse oem tool](#efuse-oem-tool)
 -----
 ## PhoenixMC
-![https://github.com/XradioTech/XR871/wiki/images/phoenixmc.png](PhoenixMC)
+![PhoenixMC](https://github.com/XradioTech/XR871/wiki/images/phoenixmc.png)
 * 串口设置 - 设置COM端口及波特率
 * 选择固件 - 选择XR871的软件镜像
 * 升级固件 - 点击开始升级
