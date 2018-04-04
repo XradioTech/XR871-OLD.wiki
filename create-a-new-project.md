@@ -5,7 +5,7 @@
 * [Configure the Project / 配置工程文件](#configure-the-project)
 ----
 ## Create the Project
-1. Give the project a name, like MD01, storyteller-S1. Names like demoxxx, wlandemo1, audio2 are not recommended
+1. Give the project a name, like MD01, storyteller-S1. Names like demoxxx, wlandemo1, audio2 are not recommended  
    给工程起个名字，建议和项目相关，比如MD01(模块工程）,storyteller-S1(故事机工程）, 随意的名字不推荐，比如demoxxx，wlandemo1（直接拷贝wlandemo），或者audio2这样不具备标识性的名字
 2. Create the project directory, here we use 'prj-example' as the project name  
    参考wlan_demo工程创建工程目录，这里假设工程名为‘prj-example’
