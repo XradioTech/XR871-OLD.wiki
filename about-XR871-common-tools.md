@@ -6,6 +6,7 @@
 -----
 ## PhoenixMC
 Windows版的刷机工具
+
 ![PhoenixMC](https://github.com/XradioTech/XR871/wiki/images/phoenixmc.png)
 * 串口设置 - 设置COM端口及波特率
 * 选择固件 - 选择XR871的软件镜像
@@ -34,8 +35,22 @@ Ubuntu版的命令行刷机工具，该工具基于命令行，通过Settings.in
 也可通过单项指定参数来刷机
 ![phoenixmc_u_help](https://github.com/XradioTech/XR871/wiki/images/phoenixmc_u_help.png)
 * 请参考[《XR871_phoenixMC_u_User_Guide-CN.pdf》](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_phoenixMC_u_User_Guide-CN.pdf)
-
-
-
+-----
+## efuse oem tool
+efuse oem tool是提供给开发者在开发或者试产的时候烧录efuse内容的一个工具，其具有以下特点：
+* 该工具基于UART接口和SDK软件模块efpg，代码位置在sdkcode/src/efgp
+* 该工具是一个demo工具，比提供批量量产功能
+* 该工具包提供oem_api.lib供用户基于此协议开发自己的生产工具
+![efuse_oem_tool](https://github.com/XradioTech/XR871/wiki/images/efuse_oem_tool.png)
+* 烧写内容
+  - 串口 - 选择PC连接的COM口，波特率设置为115200
+  - 秘钥 - efpg传输协议的加密key，与efpg.c中efpg_start传入的key保持一致
+  - HOSC - 使用的晶振类型，默认24M，**默认不用烧写**
+  - Secure Boot - 烧录的ROOT OF TRUST的public key的HASH值，需要与固件签名保持一致，否则系统将无法启动，**默认不用烧写**
+  - DCXO TRIM - DCXO的校准值，**默认不用烧写**
+  - POUT CAL - RF的二次校准值，**默认不用烧写**
+  - MAC - MAC地址，可重复烧录9次
+  - User Area - OEM私有数据，可自行定义
+* 请参考[《XR871_OEM_API_User_Guide-CN》](https://github.com/XradioTech/XR871/blob/master/05_TOOLS/oem_tool_release.zip)
 
 
