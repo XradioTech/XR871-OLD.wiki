@@ -39,8 +39,8 @@ Ubuntu版的命令行刷机工具，该工具基于命令行，通过Settings.in
 ## efuse oem tool
 efuse oem tool是提供给开发者在开发或者试产的时候烧录efuse内容的一个工具，其具有以下特点：
 * 该工具基于UART接口和SDK软件模块efpg，代码位置在sdkcode/src/efgp
-* 该工具是一个demo工具，比提供批量量产功能
-* 该工具包提供oem_api.lib供用户基于此协议开发自己的生产工具
+* 该工具是一个demo工具，不提供批量量产功能
+* **该工具包提供oem_api.lib供用户基于此协议开发自己的生产工具**
 ![efuse_oem_tool](https://github.com/XradioTech/XR871/wiki/images/efuse_oem_tool.png)
 * 烧写内容
   - 串口 - 选择PC连接的COM口，波特率设置为115200
