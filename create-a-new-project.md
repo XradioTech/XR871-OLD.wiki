@@ -58,3 +58,46 @@
 ```
 ----
 ## Configure the Project
+1. Config Compilation Options / 配置编译选项  
+* Options in **/porject/prj-xxx/gcc/localconfig.mk**
+  * **__PRJ_CONFIG_WLAN_STA_AP**  
+    > **[y]** Support both WLAN station and HostAP modes / 支持WLAN Station和AP两种模式  
+    > **[n]** Support only WLAN station modes / 只支持WLAN Station模式
+  * **__PRJ_CONFIG_XPLAYER**  
+    > **[y]** Support audio device initialization and Audio middleware / 支持音频设备初始化及播控中间件  
+    > **[n]** Disable audio device initialization / 默认关闭音频设备初始化
+  * **__PRJ_CONFIG_XIP**  
+    > **[y]** Support SPI Nor Flash eXecute In Place mode / 初始化SPI Nor Flash的XIP模式  
+    > **[n]** Disable SPI Nor Flash eXecute In Place mode  / 关闭SPI Nor Flash的XIP模式
+  * **__PRJ_CONFIG_OTA**  
+    > **[y]** Support Over The Air upgrade / 支持OTA升级  
+    > **[n]** Disable Over The Air upgrade  / 关闭OTA升级
+  * **__CONFIG_LWIP_V1**  
+    > **[y]** Support LwIP 1.4 / 支持LwIP1.4  
+    > **[n]** Support LwIP 2.0.3 / 支持LwIP2.0.3
+  * **NOTE：Please remove the Annotation ‘#’ before these options / 注意：请去掉定义前面的注释符号‘#’**
+```
+ 19 # set n to use lwIP 2.x.x, support dual IPv4/IPv6 stack
+ 20 # export __CONFIG_LWIP_V1 := n
+ 21
+ 22 # ----------------------------------------------------------------------------
+ 23 # override project common config options
+ 24 # ----------------------------------------------------------------------------
+ 25 # support both sta and ap, default to n
+ 26 __PRJ_CONFIG_WLAN_STA_AP := y
+ 27
+ 28 # support xplayer, default to n
+ 29 # __PRJ_CONFIG_XPLAYER := y
+ 30
+ 31 # enable XIP, default to n
+ 32 __PRJ_CONFIG_XIP := y
+ 33
+ 34 # enable OTA, default to n
+ 35 __PRJ_CONFIG_OTA := y
+```
+2. Configure the Run-time Options / 配置运行时参数
+* Options in **project/prj-xxx/prj_config.h**
+  * **PRJCONF_MAIN_THREAD_STACK_SIZE** 
+      > 1024 Bytes by default / 默认1024字节  
+      > the stack size define for main() thread running / main()函数运行的栈大小设置
+  * **
