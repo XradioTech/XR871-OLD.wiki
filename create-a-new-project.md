@@ -59,22 +59,22 @@
 ----
 ## Configure the Project
 1. Config Compilation Options / 配置编译选项  
-* Options in **/porject/prj-xxx/gcc/localconfig.mk**
+**Options are in /porject/prj-xxx/gcc/localconfig.mk**
   * **__PRJ_CONFIG_WLAN_STA_AP**  
-    > **[y]** Support both WLAN station and HostAP modes / 支持WLAN Station和AP两种模式  
-    > **[n]** Support only WLAN station modes / 只支持WLAN Station模式
+    * **[y]** Support both WLAN station and HostAP modes / 支持WLAN Station和AP两种模式  
+    * **[n]** Support only WLAN station modes / 只支持WLAN Station模式
   * **__PRJ_CONFIG_XPLAYER**  
-    > **[y]** Support audio device initialization and Audio middleware / 支持音频设备初始化及播控中间件  
-    > **[n]** Disable audio device initialization / 默认关闭音频设备初始化
+    * **[y]** Support audio device initialization and Audio middleware / 支持音频设备初始化及播控中间件  
+    * **[n]** Disable audio device initialization / 默认关闭音频设备初始化
   * **__PRJ_CONFIG_XIP**  
-    > **[y]** Support SPI Nor Flash eXecute In Place mode / 初始化SPI Nor Flash的XIP模式  
-    > **[n]** Disable SPI Nor Flash eXecute In Place mode  / 关闭SPI Nor Flash的XIP模式
+    * **[y]** Support SPI Nor Flash eXecute In Place mode / 初始化SPI Nor Flash的XIP模式  
+    * **[n]** Disable SPI Nor Flash eXecute In Place mode  / 关闭SPI Nor Flash的XIP模式
   * **__PRJ_CONFIG_OTA**  
-    > **[y]** Support Over The Air upgrade / 支持OTA升级  
-    > **[n]** Disable Over The Air upgrade  / 关闭OTA升级
+    * **[y]** Support Over The Air upgrade / 支持OTA升级  
+    * **[n]** Disable Over The Air upgrade  / 关闭OTA升级
   * **__CONFIG_LWIP_V1**  
-    > **[y]** Support LwIP 1.4 / 支持LwIP1.4  
-    > **[n]** Support LwIP 2.0.3 / 支持LwIP2.0.3
+    * **[y]** Support LwIP 1.4 / 支持LwIP1.4  
+    * **[n]** Support LwIP 2.0.3 / 支持LwIP2.0.3
   * **NOTE：Please remove the Annotation ‘#’ before these options / 注意：请去掉定义前面的注释符号‘#’**
 ```
  19 # set n to use lwIP 2.x.x, support dual IPv4/IPv6 stack
@@ -95,9 +95,40 @@
  34 # enable OTA, default to n
  35 __PRJ_CONFIG_OTA := y
 ```
-2. Configure the Run-time Options / 配置运行时参数
-* Options in **project/prj-xxx/prj_config.h**
-  * **PRJCONF_MAIN_THREAD_STACK_SIZE** 
-      > 1024 Bytes by default / 默认1024字节  
-      > the stack size define for main() thread running / main()函数运行的栈大小设置
-  * **
+2. Configure the Run-time Options / 配置运行时参数  
+**Note: Options are in project/prj-xxx/prj_config.h**
+  * **Main Thread Configurations** 
+    * PRJCONF_MAIN_THREAD_PRIO - the main thread priority / main函数运行优先级  
+    * PRJCONF_MAIN_THREAD_STACK_SIZE - main thread stack size / main函数运行的线程栈大小
+  * **System Control Configurations** 
+    * **Note: do not change these configurations / 不要修改此配置**
+  * **System Image Configurations**
+    * PRJCONF_IMG_FLASH
+    * PRJCONF_IMG_ADDR - the starting address of image in Flash / 固件在FLASH中的起始地址
+    * PRJCONF_IMG_SIZE - the size of the reserved space of image in Flash / 固件的预留空间大小
+  * **System Information Configurations**
+    * PRJCONF_SYSINFO_FLASH
+    * PRJCONF_SYSINFO_ADDR - the starting address of sysinfo in Flash / sysinfo内容在FLASH中的起始地址
+    * PRJCONF_SYSINFO_SIZE - the size of the reserved space of sysinfo in Flash / sysinfo的预留空间大小
+  * **MAC Address Source Configurations**
+    * PRJCONF_MAC_ADDR_SOURCE  
+      * SYSINFO_MAC_ADDR_CODE - MAC address is pre-defined by code / MAC地址由代码指定
+      * SYSINFO_MAC_ADDR_EFUSE - MAC address is sourced from efuse content / MAC地址来自efuse的内容
+      * SYSINFO_MAC_ADDR_FLASH - MAC address is sourced from flash content / MAC地址来自flash的内容
+  * **Watchdog Configurations**
+    * PRJCONF_WDG_EN - enable/disable watchdog / 看门狗使能开关
+    * PRJCONF_WDG_TIMEOUT - watchdog timeout period / 看门狗超时周期
+    * PRJCONF_WDG_FEED_PERIOD - watchdog feeding cycle / 看门狗的喂狗周期
+  * **Hardware Configurations**
+    * PRJCONF_UART_EN - enable/disable uart / UART使能开关
+    * PRJCONF_CE_EN - enable/disable hardware crypte engine / 加解密引擎
+    * PRJCONF_SPI_EN - enable/disable SPI / SPI使能开关
+    * PRJCONF_MMC_EN - enable/disable MMC/SDCARD / MMC使能开关
+    * PRJCONF_SOUNDCARD0_EN - enable/disable AC101 codec / AC101 codec使能开关
+    * PRJCONF_SOUNDCARD1_EN - enable/disable DMIC / DMIC使能开关
+  * **Services Configurations**
+    * PRJCONF_CONSOLE_EN - enable/disable console / 控制台使能开关
+    * PRJCONF_PM_EN - enable/disable power management / 电源管理使能开关
+    * PRJCONF_NET_EN - enable/disable network system / 网络功能使能开关 - enable/disable power management / 电源管理使能开关 
+    * PRJCONF_NET_PM_EN - enable/disable network system power management / 网络系统电源管理使能开关
+
