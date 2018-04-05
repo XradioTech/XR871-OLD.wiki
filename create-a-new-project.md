@@ -59,7 +59,7 @@
 ----
 ## Configure the Project
 1. Config Compilation Options / 配置编译选项  
-**Options are in /porject/prj-xxx/gcc/localconfig.mk**
+**Note: Options are in /porject/prj-xxx/gcc/localconfig.mk**
   * **__PRJ_CONFIG_WLAN_STA_AP**  
     * **[y]** Support both WLAN station and HostAP modes / 支持WLAN Station和AP两种模式  
     * **[n]** Support only WLAN station modes / 只支持WLAN Station模式
@@ -131,4 +131,69 @@
     * PRJCONF_PM_EN - enable/disable power management / 电源管理使能开关
     * PRJCONF_NET_EN - enable/disable network system / 网络功能使能开关 - enable/disable power management / 电源管理使能开关 
     * PRJCONF_NET_PM_EN - enable/disable network system power management / 网络系统电源管理使能开关
+```
+ 38  * project base config
+ 39  */
+ 40 #define PRJCONF_MSP_STACK_SIZE          (1 * 1024)  /* stack size for IRQ service */
+ 41
+ 42 /* main thread */
+ 43 #define PRJCONF_MAIN_THREAD_PRIO        OS_THREAD_PRIO_APP
+ 44 #define PRJCONF_MAIN_THREAD_STACK_SIZE  (1 * 1024)
+ 45
+ 46 /* sys ctrl */
+ 47 #define PRJCONF_SYS_CTRL_EN             1
+ 48 #define PRJCONF_SYS_CTRL_PRIO           OS_THREAD_PRIO_SYS_CTRL
+ 49 #define PRJCONF_SYS_CTRL_STACK_SIZE     (2 * 1024)
+ 50 #define PRJCONF_SYS_CTRL_QUEUE_LEN      (6)
+ 51
+ 52 /* image */
+ 53 #define PRJCONF_IMG_FLASH               (0)
+ 54 #define PRJCONF_IMG_ADDR                (0x00000000)
+ 55 #define PRJCONF_IMG_SIZE                ((1 << 20) - (4 << 10))
+ 56
+ 57 /* sysinfo */
+ 58 #define PRJCONF_SYSINFO_FLASH           (0)
+ 59 #define PRJCONF_SYSINFO_ADDR            ((1 << 20) - (4 << 10))
+ 60 #define PRJCONF_SYSINFO_SIZE            (4 << 10)
+ 61
+ 62 /* MAC address source */
+ 63 #define PRJCONF_MAC_ADDR_SOURCE         SYSINFO_MAC_ADDR_CODE
+ 64
+ 65 /* watchdog hardware and service */
+ 66 #define PRJCONF_WDG_EN                  1
+ 67 #define PRJCONF_WDG_TIMEOUT             WDG_TIMEOUT_16SEC
+ 68 #define PRJCONF_WDG_FEED_PERIOD         (10 * 1000) /* in ms, MUST less than PRJCONF_WDG_TIMEOUT */
+ 69
+ 70 /*
+ 71  * project hardware feature (enable/disable)
+ 72  */
+ 73 #define PRJCONF_UART_EN                 1 /* uart */
+ 74 #define PRJCONF_CE_EN                   1 /* h/w crypto engine */
+ 75 #define PRJCONF_SPI_EN                  1 /* spi */
+ 76 #define PRJCONF_MMC_EN                  0 /* mmc */
+ 77 #define PRJCONF_MMC_DETECT_MODE         CARD_ALWAYS_PRESENT /* mmc detect mode */
+ 78 #define PRJCONF_SOUNDCARD0_EN           0 /* sound card0, external audio codec */
+ 79 #define PRJCONF_SOUNDCARD1_EN           0 /* sound card1, internal dmic */
+ 80
+ 81 /*
+ 82  * project service feature
+ 83  */
+ 84 #define PRJCONF_CONSOLE_EN              1 /* console */
+ 85
+ 86 /* app pm mode
+ 87  *   - to override the default app pm mode, define PRJCONF_PM_MODE
+ 88  */
+ 89 #define PRJCONF_PM_EN                   1 /* app pm mode enable/disable */
+ 90 //#define PRJCONF_PM_MODE               (PM_SUPPORT_SLEEP | PM_SUPPORT_STANDBY)
+ 91
+ 92 /* network */
+ 93 #define PRJCONF_NET_EN                  1 /* network and wlan */
+ 94
+ 95 /* net pm mode
+ 96  *   - to override the default net pm mode, define PRJCONF_NET_PM_MODE
+ 97  */
+ 98 #define PRJCONF_NET_PM_EN               1
+ 99 //#define PRJCONF_NET_PM_MODE           (PM_SUPPORT_HIBERNATION | PM_SUPPORT_POWEROFF)
+
+```
 
