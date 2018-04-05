@@ -7,30 +7,30 @@
 * [Build Bootloader / 编译bootloader](#build-bootloader)
 ----
 ## Build Library
-**(in Cygwin or Ubuntu terminal)**
+**(in Cygwin or Ubuntu terminal and execute the following commands one by one)**
 > cd project/prj-xxx/gcc  
 > make lib_clean  
 > make lib -j4
 ----
 ## Build Execute and Link Format(ELF) File
-**(in Cygwin or Ubuntu terminal)**
+**(in Cygwin or Ubuntu terminal and execute the following commands one by one)**
 > cd project/prj-xxx/gcc  
 > make clean  
 > make
 ----
 ## Generate Image File
-**(in Cygwin or Ubuntu terminal)**
+**(in Cygwin or Ubuntu terminal and execute the following commands one by one)**
 > cd project/prj-xxx/gcc  
 > make image
 ----
 ## Build Library and Image File Together
-**(in Cygwin or Ubuntu terminal)**
+**(in Cygwin or Ubuntu terminal and execute the following commands one by one)**
 > cd project/prj-xxx/gcc  
 > make build_clean  
 > make build
 ----
 ## Generate the Bootloader
-**(in Cygwin or Ubuntu terminal)**
+**(in Cygwin or Ubuntu terminal and execute the following commands one by one)**
 > cd project/bootloader/gcc  
 > make build_clean  
 > make lib -j4
