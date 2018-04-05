@@ -10,6 +10,7 @@
     * [On Windows](https://github.com/XradioTech/XR871/wiki/setup-the-Build-Environment#on-windows)
     * [On Linux](https://github.com/XradioTech/XR871/wiki/setup-the-Build-Environment#on-linux)
 * [Create a New Project](https://github.com/XradioTech/XR871/wiki/create-a-new-project)
+* [Build a New Project](https://github.com/XradioTech/XR871/wiki/build-a-new-project)
 * [Application Developer Guide](https://github.com/XradioTech/XR871/wiki/application-develop-guide)
     * [WiFi Developer Guide](https://github.com/XradioTech/XR871/wiki/wifi-develop-guide)
     * [Audio Developer Guide](https://github.com/XradioTech/XR871/wiki/audio-develop-guide)
