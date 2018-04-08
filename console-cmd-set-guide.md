@@ -1,8 +1,9 @@
 ----
 ## Content
 * [WLAN Mode Control](#wlan-mode-control-command-set) | [WLAN Station Control](#wlan-station-control-command-set) | [WLAN HostAP Control](#wlan-hostap-control-command-set)
-* [ping](#ping) | [iperf](#iperf) |  [SNTP](#sntp) |  
+* [Ping](#ping) | [iPerf](#iperf) |  [SNTP](#sntp) | [nopoll](#nopoll)
 * [SmartLink](#smart-link) | [SmartConfig](#smart-config) | [Airkiss](#airkiss)
+* [Memory Access](#mem-access) | [ADC](#adc) |
 * [CedarX](#CedarX-command-set) | [Audio](#Audio-command-set)
 ----
 ## Wlan Mode Control Command Set
@@ -159,8 +160,7 @@
    > -f, --format    [kmKM]   format to report: Kbits, Mbits, KBytes, MBytes  
    > -i, --interval  #        seconds between periodic bandwidth reports  
    > -p, --port      #        server port to listen on/connect to  
-   > -u, --udp                use UDP rather than TCP  
-   > -C, --compatibility      for use with older versions does not sent extra msgs  
+   > -u, --udp                use UDP rather than TCP  msgs  
    >
    > Server specific:  
    > 
@@ -184,6 +184,46 @@
    \<net> \<sntp> \<request>  
    \<net> \<sntp> \<response : success>  
    sntp(0  4  8 14:7:52 18)  // the current time is 14:7:52 in April 8
+
+## nopoll
+* net nopoll srv|cli [options]
+   > Description: nopoll is an opensource WebSocket implementation.  
+   > Usage: net nopoll srv|cli [options]
+   > 
+   > Server specific:  
+   > - net nopoll srv init d=\<debug>
+   > - net nopoll srv deinit
+   >   - debug: 0 - disable debug, 1 - enable debug  
+   > - net nopoll srv open h=\<host> p=\<port> t=\<tls> v=\<verify>
+   > - net nopoll srv close
+   >   - host: the server IP address
+   >   - port: the server port number
+   >   - tls: 0-disalbe tls/ssl, 1-enable tls/ssl
+   >   - verify: 0-ignore the client cert, 1-verify the client cert  
+   > Example:  
+   > net nopoll srv open h=192.168.1.101 p=1234 t=0 v=0  
+   > net nopoll srv open h=192.168.1.101 p=1234 t=1 v=0  
+   > net nopoll srv open h=192.168.1.101 p=1234 t=1 v=1  
+   > - net nopoll srv start
+   > - net nopoll srv stop
+   > 
+   > Client specific:  
+   > - net nopoll cli init d=\<debug>
+   > - net nopoll cli deinit
+   > - net nopoll cli open h=\<host> p=\<port> t=\<tls> v=\<verify> c=\<certificate>
+   >   - host: the server IP address
+   >   - port: the server port number
+   >   - tls: 0-disalbe tls/ssl, 1-enable tls/ssl
+   >   - verify: 0-ignore the client cert, 1-verify the client cert 
+   >   - certificate: 0-no certificate, 1-with certificate 
+   > - net nopoll cli close
+   > - net nopoll cli start
+   > - net nopoll cli stop
+   > - net nopoll cli send s=<size>
+   >   - size: the size of the message you want to send. you must send the message within in 10 seconds.  
+   > Example:  
+   > #net nopoll cli send s=30  
+   > #0123456789abcdefghij0123456789
 
 ## Smart Link
 * net smartlink start
@@ -209,5 +249,55 @@
    > Description: stop the running airkiss task.  
 * net airkiss set_airkiss_key \<key>
    > Description: set the key used for airkiss.  
+
+## Memory Access
+ * mem r8 \<addr> \<len>
+ * mem r16 \<addr> \<len>
+ * mem r32 \<addr> \<len>
+ * mem w8 \<addr> \<data>
+ * mem w16 \<addr> \<data>
+ * mem w32 \<addr> \<data>
+   > Description: Read or write memory with 8/16/32 bit width.   
+   > Example:  
+   > $mem r32 0x40050000 64
+    address          0        4        8        C  
+    40050000: 77777777 77777777 07777777 00000000  
+    40050010: 00000000 55555555 00001555 00000000  
+    40050020: 00000000 55552222 77777777 00000000  
+    40050030: 00000000 00000000 5555ff55 00000000  
+   > $ mem w32 0x40050000 0x55aa  
+    write 0x000055aa -> 0x40050000
+
+## ADC
+* drv adc init f=\<first-delay>
+* drv adc deinit
+   > Description: init/deinit the ADC controller. 
+   >   - first-delay: the number of useless data to be discarded.  
+* drv adc conv-polling c=\<channel> v=\<voltage> d=\<deviation>
+* drv adc config c=\<channel> e=\<enable> i=\<irq-mode> l=\<low-value> h=\<high-value> v=\<voltage> d=\<deviation>
+   > Description: configure the ADC controller. 
+   >   - channel: {0|1|2|3|4|5|6|7}
+   >   - voltage: {0-2500}
+   >   - deviation: {0-2500}
+   >   - channel: {0|1|2|3|4|5|6|7}
+   >   - enable: {0|1}
+   >   - irq-mode: {0|1}
+   >   - low-value: {0 ~ 2^12-1}
+   >   - high-value: {0 ~ 2^12-1}
+* drv adc conv-it-start
+* drv adc conv-it-stop
+   > Description: start/stop the convertion.   
+
+ > Examples:  
+ > - (for poll mode)  
+	$ drv adc init f=0  
+	$ drv adc conv-polling c=6 v=1200 d=100  
+	$ drv adc deinit  
+ > - (for it mode)  
+	$ drv adc init f=0  
+	$ drv adc config c=6 e=1 i=1 l=0 h=0 v=1200 d=100  
+	$ drv adc conv-it-start  
+	$ drv adc conv-it-stop  
+	$ drv adc deinit  
 
 
