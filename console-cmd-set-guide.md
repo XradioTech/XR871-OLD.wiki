@@ -3,8 +3,7 @@
 * [WLAN Mode Control](#wlan-mode-control-command-set) | [WLAN Station Control](#wlan-station-control-command-set) | [WLAN HostAP Control](#wlan-hostap-control-command-set)
 * [Ping](#ping) | [iPerf](#iperf) |  [SNTP](#sntp) | [nopoll](#nopoll)
 * [SmartLink](#smart-link) | [SmartConfig](#smart-config) | [Airkiss](#airkiss)
-* [Memory Access](#mem-access) | [ADC](#adc) |
-* [CedarX](#CedarX-command-set) | [Audio](#Audio-command-set)
+* [Memory Access](#mem-access) | [ADC](#adc) | [CedarX](#CedarX) | [Audio](#Audio)
 ----
 ## Wlan Mode Control Command Set
  * net mode \<mode\>
@@ -259,7 +258,7 @@
  * mem w32 \<addr> \<data>
    > Description: Read or write memory with 8/16/32 bit width.   
    > Example:  
-   > $mem r32 0x40050000 64
+   > $mem r32 0x40050000 64  
     address          0        4        8        C  
     40050000: 77777777 77777777 07777777 00000000  
     40050010: 00000000 55555555 00001555 00000000  
@@ -300,4 +299,34 @@
 	$ drv adc conv-it-stop  
 	$ drv adc deinit  
 
+## CedarX
+
+* cedarx create
+* cedarx destroy
+   > Description: Create/Destroy the music player.   
+* cedarx play
+* cedarx stop
+* cedarx pause
+   > Description: play or stop the playing task.   
+* cedarx seturl \<url>
+   > Description: set the URL of the music file.  
+   > Example:  
+   > cedarx seturl file://music/01.mp3
+
+* cedarx getpos
+   > Description: get the timestamp of the currently playing music.  
+* cedarx seek \<timestamp>
+   > Description: set the timestamp of the currently playing music.  
+   > Example:  
+   > cedarx seek 6000
+* cedarx setvol \<volume>
+   > Description: set the volume.  
+   > Example:  
+   > cedarx setvol {0-31}
+* cedarx rec \<url>
+   > Description: start the recorder and save the audio data into a file.
+   > Example:  
+   > cedarx rec file://record/wechat.amr 
+* cedarx end
+   > Description: stop the recorder.
 
