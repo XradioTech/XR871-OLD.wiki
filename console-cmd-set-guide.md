@@ -4,7 +4,7 @@
 * [Ping](#ping) | [iPerf](#iperf) |  [SNTP](#sntp) | [nopoll](#nopoll)
 * [SmartLink](#smart-link) | [SmartConfig](#smart-config) | [Airkiss](#airkiss)
 * [Memory Access](#mem-access) | [ADC](#adc) | [CedarX](#cedarx)
-* [OTA](#ota) | [PM](#pm)
+* [OTA](#ota) | [PM](#power-management)
 ----
 ## Wlan Mode Control Command Set
  * net mode \<mode\>
