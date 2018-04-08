@@ -3,7 +3,8 @@
 * [WLAN Mode Control](#wlan-mode-control-command-set) | [WLAN Station Control](#wlan-station-control-command-set) | [WLAN HostAP Control](#wlan-hostap-control-command-set)
 * [Ping](#ping) | [iPerf](#iperf) |  [SNTP](#sntp) | [nopoll](#nopoll)
 * [SmartLink](#smart-link) | [SmartConfig](#smart-config) | [Airkiss](#airkiss)
-* [Memory Access](#mem-access) | [ADC](#adc) | [CedarX](#CedarX) | [Audio](#Audio)
+* [Memory Access](#mem-access) | [ADC](#adc) | [CedarX](#cedarx)
+* [OTA](#ota) | [PM](#pm)
 ----
 ## Wlan Mode Control Command Set
  * net mode \<mode\>
@@ -185,7 +186,7 @@
    sntp(0  4  8 14:7:52 18)  // the current time is 14:7:52 in April 8
 
 ## nopoll
-* net nopoll srv|cli [options]
+ * net nopoll srv|cli [options]
    > Description: nopoll is an opensource WebSocket implementation.  
    > Usage: net nopoll srv|cli [options]
    > 
@@ -225,28 +226,28 @@
    > #0123456789abcdefghij0123456789
 
 ## Smart Link
-* net smartlink start
+ * net smartlink start
    > Description: start SmartConfig and Airkiss simultaneously.  
-* net smartlink stop
+ * net smartlink stop
    > Description: stop the running task.  
-* net smartlink set_airkiss_key \<key>
-* net smartlink set_smartconfig_key \<key>
+ * net smartlink set_airkiss_key \<key>
+ * net smartlink set_smartconfig_key \<key>
    > Description: set the key used for smartconfig or airkiss.  
 
 ## Smart Config
-* net smartconfig start
+ * net smartconfig start
    > Description: start a SmartConfig task.  
-* net smartconfig stop
+ * net smartconfig stop
    > Description: stop the running smartconfig task.  
-* net smartconfig set_smartconfig_key \<key>
+ * net smartconfig set_smartconfig_key \<key>
    > Description: set the key used for smartconfig.  
 
 ## Airkiss
-* net airkiss start
+ * net airkiss start
    > Description: start a airkiss task.  
-* net airkiss stop
+ * net airkiss stop
    > Description: stop the running airkiss task.  
-* net airkiss set_airkiss_key \<key>
+ * net airkiss set_airkiss_key \<key>
    > Description: set the key used for airkiss.  
 
 ## Memory Access
@@ -268,12 +269,12 @@
     write 0x000055aa -> 0x40050000
 
 ## ADC
-* drv adc init f=\<first-delay>
-* drv adc deinit
+ * drv adc init f=\<first-delay>
+ * drv adc deinit
    > Description: init/deinit the ADC controller. 
    >   - first-delay: the number of useless data to be discarded.  
-* drv adc conv-polling c=\<channel> v=\<voltage> d=\<deviation>
-* drv adc config c=\<channel> e=\<enable> i=\<irq-mode> l=\<low-value> h=\<high-value> v=\<voltage> d=\<deviation>
+ * drv adc conv-polling c=\<channel> v=\<voltage> d=\<deviation>
+ * drv adc config c=\<channel> e=\<enable> i=\<irq-mode> l=\<low-value> h=\<high-value> v=\<voltage> d=\<deviation>
    > Description: configure the ADC controller. 
    >   - channel: {0|1|2|3|4|5|6|7}
    >   - voltage: {0-2500}
@@ -283,8 +284,8 @@
    >   - irq-mode: {0|1}
    >   - low-value: {0 ~ 2^12-1}
    >   - high-value: {0 ~ 2^12-1}
-* drv adc conv-it-start
-* drv adc conv-it-stop
+ * drv adc conv-it-start
+ * drv adc conv-it-stop
    > Description: start/stop the convertion.   
 
  > Examples:  
@@ -300,33 +301,75 @@
 	$ drv adc deinit  
 
 ## CedarX
-
-* cedarx create
-* cedarx destroy
+ * cedarx create
+ * cedarx destroy
    > Description: Create/Destroy the music player.   
-* cedarx play
-* cedarx stop
-* cedarx pause
+ * cedarx play
+ * cedarx stop
+ * cedarx pause
    > Description: play or stop the playing task.   
-* cedarx seturl \<url>
+ * cedarx seturl \<url>
    > Description: set the URL of the music file.  
    > Example:  
    > cedarx seturl file://music/01.mp3
 
-* cedarx getpos
+ * cedarx getpos
    > Description: get the timestamp of the currently playing music.  
-* cedarx seek \<timestamp>
+ * cedarx seek \<timestamp>
    > Description: set the timestamp of the currently playing music.  
    > Example:  
    > cedarx seek 6000
-* cedarx setvol \<volume>
+ * cedarx setvol \<volume>
    > Description: set the volume.  
    > Example:  
    > cedarx setvol {0-31}
-* cedarx rec \<url>
+ * cedarx rec \<url>
    > Description: start the recorder and save the audio data into a file.
    > Example:  
    > cedarx rec file://record/wechat.amr 
-* cedarx end
+ * cedarx end
    > Description: stop the recorder.
+
+## OTA
+ * ota file \<url>
+ * ota http \<url>
+   > Description: start the ota.
+   > Example:  
+   > ota file file://xr-system.img
+   > ota http http://192.168.0.1/xr-system.img 
+
+## Power Management
+ * pm config l=<Test_Level> d=<Delay_ms>
+   > Description: set the level of pm operation termination.
+   > - Test_Level: define in enum suspend_test_level_t 
+   > ```
+   > enum suspend_test_level_t {  
+   >      TEST_NONE,
+   >      TEST_CORE,  
+   >      TEST_PLATFORM,  
+   >      TEST_DEVICES,  
+   >      __TEST_AFTER_LAST
+   > ;  
+   > ```
+ * pm wk_timer <Seconds>
+   > Description: set the wakeup timer.  
+   > Example:  
+   > pm wk_timer 10
+ * pm wk_io p=<Port_Num> m=<Mode>
+   > Description: set the wakeup IO.  
+   > - Port_Num: IO number, 0-9  
+   > - Mode: wakeup mode,   
+        - 0: negative edge   
+        - 1: positive edge   
+        - 2: disable this port as wakeup io. 
+   > Example:  
+   > pm wk_io 0 1
+ * pm wk_event
+   > Description: get the wakeup event.  
+ * pm sleep|standby|hibernation|poweroff|shutdown
+   > Description: set the power mode and execute it immediately.  
+   > Example:  
+   > pm sleep  
+   > pm hibernation  
+   > pm shutdown
 
