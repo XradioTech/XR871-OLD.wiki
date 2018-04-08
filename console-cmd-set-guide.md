@@ -1,6 +1,6 @@
 ----
 ## Content
-* [wlan Mode Control command set](#wlan-mode-control-command-set) | [wlan Station Control command set](#wlan-station-control-command-set) | [wlan HostAP Control command set](#wlan-hostap-control-command-set)
+* [wlan Mode Control](#wlan-mode-control-command-set) | [wlan Station Control](#wlan-station-control-command-set) | [wlan HostAP Control](#wlan-hostap-control-command-set)
 ----
 ## Wlan Mode Control Command Set
  * net mode \<mode\>
@@ -10,7 +10,6 @@
    > - net mode ap
    > - net mode monitor
 
-----
 ## Wlan Station Control Command Set
  * net sta config \<ssid> [psk]
    > Description: configure the ssid and psk of the specified Access Point(AP) that you want to connect to. If the AP works in open mode, the psk is not needed.
@@ -81,8 +80,7 @@
  * net sta ap
    > Description: check the ap state of the current connection.
  * net ap config <ssid> [psk]
- * 		- net ap config ssid_example
- * 		- net ap config ssid_example psk_example
 
-----
 ## Wlan HostAP Control Command Set
+ * net ap config ssid_example
+ * net ap config ssid_example psk_example
