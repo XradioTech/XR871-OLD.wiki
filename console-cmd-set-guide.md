@@ -1,6 +1,9 @@
 ----
 ## Content
 * [WLAN Mode Control](#wlan-mode-control-command-set) | [WLAN Station Control](#wlan-station-control-command-set) | [WLAN HostAP Control](#wlan-hostap-control-command-set)
+* [ping](#ping) | [iperf](#iperf) |  [SNTP](#sntp) |  
+* [SmartLink](#smart-link) | [SmartConfig](#smart-config) | [Airkiss](#airkiss)
+* [CedarX](#CedarX-command-set) | [Audio](#Audio-command-set)
 ----
 ## Wlan Mode Control Command Set
  * net mode \<mode\>
@@ -140,5 +143,71 @@
  
  * net ap sta info \<num>
    > Description: show the information of the stations that connect to this AP. 'num' is the number of the stations that you want to show.
+
+## Ping
+ * net ping target_name \<count>
+   > Description: execute a ping operation to the target device. \<count> is the timeout count.  
+   > Example: net ping 192.168.1.1 10
+
+## iPerf
+ * net iperf [-s|-c host] [options]
+   > Description: iperf  is  a  tool for performing network throughput measurements.  It can test either TCP or UDP throughput.  To perform an iperf test the user must establish both a server (to
+       discard traffic) and a client (to generate traffic).  
+   > 
+   > Client/Server:  
+   >
+   > -f, --format    [kmKM]   format to report: Kbits, Mbits, KBytes, MBytes  
+   > -i, --interval  #        seconds between periodic bandwidth reports  
+   > -p, --port      #        server port to listen on/connect to  
+   > -u, --udp                use UDP rather than TCP  
+   > -C, --compatibility      for use with older versions does not sent extra msgs  
+   >
+   > Server specific:  
+   > 
+   > -s, --server             run in server mode  
+   >
+   > Client specific:  
+   > 
+   > -c, --client    \<host>   run in client mode, connecting to \<host>  
+   > -t, --time      #        time in seconds to transmit for (default 10 secs)   
+   >
+   > Example:  
+   > net iperf -s -p 5002 -i 1 -f K  
+   > net iperf -c 192.168.xxx.xxx -p 5003 -i 1 -f K -t 30  
+
+## SNTP
+ * net sntp
+   > Description: sntp  is  a  tool for getting the network time with the simple network time protocol.  
+   > Example:   
+   #net sntp  
+   \<ACK> 200 OK  
+   \<net> \<sntp> \<request>  
+   \<net> \<sntp> \<response : success>  
+   sntp(0  4  8 14:7:52 18)  // the current time is 14:7:52 in April 8
+
+## Smart Link
+* net smartlink start
+   > Description: start SmartConfig and Airkiss simultaneously.  
+* net smartlink stop
+   > Description: stop the running task.  
+* net smartlink set_airkiss_key \<key>
+* net smartlink set_smartconfig_key \<key>
+   > Description: set the key used for smartconfig or airkiss.  
+
+## Smart Config
+* net smartconfig start
+   > Description: start a SmartConfig task.  
+* net smartconfig stop
+   > Description: stop the running smartconfig task.  
+* net smartconfig set_smartconfig_key \<key>
+   > Description: set the key used for smartconfig.  
+
+## Airkiss
+* net airkiss start
+   > Description: start a airkiss task.  
+* net airkiss stop
+   > Description: stop the running airkiss task.  
+* net airkiss set_airkiss_key \<key>
+   > Description: set the key used for airkiss.  
 
 
