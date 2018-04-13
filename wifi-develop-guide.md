@@ -323,8 +323,8 @@ int net_service_init(void)
 
 	printf("foneric_net_service_init, register network observer\n");
 	observer = sys_callback_observer_create(CTRL_MSG_TYPE_NETWORK,
-									  NET_CTRL_MSG_ALL,
-									  net_event_callback);
+						NET_CTRL_MSG_ALL,
+						net_event_callback);
 	if (observer == NULL)
 		return -1;
 	if (sys_ctrl_attach(observer) != 0)
