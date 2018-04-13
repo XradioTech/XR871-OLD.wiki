@@ -12,6 +12,7 @@
 * [Create a New Project](https://github.com/XradioTech/XR871/wiki/create-a-new-project)
 * [Build a New Project](https://github.com/XradioTech/XR871/wiki/build-a-new-project)
 * [Application Developer Guide](https://github.com/XradioTech/XR871/wiki/application-develop-guide)
+    * [Image Layout Guide](https://github.com/XradioTech/XR871/wiki/image-layout-guide)
     * [WiFi Developer Guide](https://github.com/XradioTech/XR871/wiki/wifi-develop-guide)
     * [Audio Developer Guide](https://github.com/XradioTech/XR871/wiki/audio-develop-guide)
     * [FOTA Developer Guide](https://github.com/XradioTech/XR871/wiki/fota-develop-guide)

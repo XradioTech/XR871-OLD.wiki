@@ -1,0 +1,243 @@
+-----
+## 目录
+* [Station Mode Guide / 基站模式](#station-mode)
+* [HostAP Mode Guide / AP模式](#hostap-mode)
+* [Monitor Mode Guide / 监听模式](#monitor-mode)
+-----
+## Station Mode
+* Start the WLAN in station mode by default / 默认启动Station模式   
+  Note: in **project/common/framework/platform_init.c**  The function call flow is as follows:  
+  platform_init()  
+  ----->platform_init_level1()  
+  ---------->net_sys_init() + net_sys_start(sysinfo->wlan_mode);
+   
+```
+    #include "net/wlan/wlan.h"  
+    #include "net/wlan/wlan_defs.h"  
+    #include "common/framework/net_ctrl.h"
+
+    net_sys_init();               // prepare the lwip
+    net_sys_start(WLAN_MODE_STA); // start the wlan system
+```
+* Join an AP working in Open mode / 加入工作在开放模式的AP
+```
+    // ssid of the AP: TEST_AP
+    // psk of the AP: no psk
+    uint8_t ssid[] = "TEST_AP";
+    uint8_t ssid_len = strlen((char *)ssid);
+
+    wlan_sta_set(ssid, ssid_len, NULL);
+    wlan_sta_enable();
+```
+* Join an AP working in WPA/WPA2 mode / 加入工作在WPA/WPA2模式的AP
+```
+    // ssid of the AP: TEST_AP
+    // psk of the AP: 12345678
+    uint8_t ssid[] = "TEST_AP";
+    uint8_t ssid_len = strlen((char *)ssid);
+    uint8_t psk[] = "12345678";
+
+    wlan_sta_set(ssid, ssid_len, psk);
+    wlan_sta_enable();
+```
+* Join an AP working in WEP mode / 加入工作在WEP模式的AP
+```
+    // ssid of the AP: TEST_AP
+    // the key0 of the AP: 1234567890
+	uint8_t ssid[] = "TEST_AP";
+	uint8_t ssid_len = strlen((char *)ssid);
+	uint8_t psk[] = "1234567890";
+
+	wlan_sta_config_t config = {0};
+
+	/* ssid */
+	config.field = WLAN_STA_FIELD_SSID;
+	memcpy(config.u.ssid.ssid, ssid, ssid_len);
+	config.u.ssid.ssid_len = ssid_len;
+	if (wlan_sta_set_config(&config) != 0)
+		return -1;
+
+	/* WEP key0 */
+	config.field = WLAN_STA_FIELD_WEP_KEY0;
+	strlcpy((char *)config.u.wep_key, psk, sizeof(config.u.wep_key));
+	if (wlan_sta_set_config(&config) != 0)
+		return -1;
+
+	/* WEP key index */
+	config.field = WLAN_STA_FIELD_WEP_KEY_INDEX;
+	config.u.wep_tx_keyidx = 0;
+	if (wlan_sta_set_config(&config) != 0)
+		return -1;
+
+	/* auth_alg: SHARED */
+	config.field = WLAN_STA_FIELD_AUTH_ALG;
+	config.u.auth_alg = WPA_AUTH_ALG_SHARED;
+	if (wlan_sta_set_config(&config) != 0)
+		return -1;
+
+	/* key_mgmt: NONE */
+	config.field = WLAN_STA_FIELD_KEY_MGMT;
+	config.u.key_mgmt = WPA_KEY_MGMT_NONE;
+	if (wlan_sta_set_config(&config) != 0)
+		return -1;
+
+	if (wlan_sta_enable()!= 0)
+		return -1;
+```
+* Get current configuration / 获取当前的配置参数
+    * set the configure field
+    * get the configuration of this field
+    * fields defined in **wlan_def.h** as follows:
+    > ```  
+    > typedef enum wlan_sta_field {
+    >   WLAN_STA_FIELD_SSID = 0,
+    >   WLAN_STA_FIELD_PSK,
+    >   WLAN_STA_FIELD_WEP_KEY0,
+    >   WLAN_STA_FIELD_WEP_KEY1,
+    >   WLAN_STA_FIELD_WEP_KEY2,
+    >   WLAN_STA_FIELD_WEP_KEY3,
+    >   WLAN_STA_FIELD_WEP_KEY_INDEX,
+    >   WLAN_STA_FIELD_KEY_MGMT,
+    >   WLAN_STA_FIELD_PAIRWISE_CIPHER,
+    >   WLAN_STA_FIELD_GROUP_CIPHER,
+    >   WLAN_STA_FIELD_PROTO,
+    >   WLAN_STA_FIELD_AUTH_ALG,
+    >   WLAN_STA_FIELD_WPA_PTK_REKEY,
+    >   WLAN_STA_FIELD_SCAN_SSID,
+    >   WLAN_STA_FIELD_NUM,
+    > } wlan_sta_field_t;
+    > ```
+    the code example:
+```
+	wlan_sta_config_t config = {0};
+
+	config.field = WLAN_STA_FIELD_PSK;
+	if (wlan_sta_get_config(&config) != 0)
+		return -1;
+
+	printf("psk: %s\n", config.u.psk);
+```
+* Scan / 扫描
+    * the information of AP in scan result
+    > ```  
+    > typedef struct wlan_sta_ap {
+    >   wlan_ssid_t	ssid;
+    >   uint8_t		bssid[6];
+    >   uint8_t		channel;
+    >   uint16_t	beacon_int;
+    >   int		freq;
+    >   int		rssi;
+    >   int		level;
+    >   int		wpa_flags;
+    >   int		wpa_cipher;
+    >   int		wpa_key_mgmt;
+    >   int		wpa2_cipher;
+    >   int		wpa2_key_mgmt;
+    > } wlan_sta_ap_t;
+    > ```
+    * do scan once
+```
+    wlan_sta_scan_once();
+
+    // do some delay here, 5s, 10s
+
+    wlan_sta_scan_results_t results;
+    results.size = 10;
+    results.ap = malloc(results.size * sizeof(wlan_sta_ap_t));
+    if (results.ap == NULL) {
+        ……
+    }
+    if (wlan_sta_scan_result(&results) == 0) {
+        ……
+    }
+    free(results.ap);
+```
+* Connect/Disconnect AP / 连接或断开AP
+```
+    wlan_sta_disconnect();
+    wlan_sta_connect();
+```
+*  Get the current state of connection
+    *  wlan_sta_states_t
+    >```
+    > typedef enum wlan_sta_states {
+    >   WLAN_STA_STATE_DISCONNECTED = 0,
+    >   WLAN_STA_STATE_CONNECTED = 1,
+    > } wlan_sta_states_t;
+    >```
+    the example code:
+```
+    wlan_sta_states_t state;
+    wlan_sta_state(&state);
+```
+*  Get the connectted AP information / 获取已连接的AP的信息
+```
+	wlan_sta_ap_t ap_info = {0};
+	wlan_sta_ap_info(&ap_info);
+```
+## HostAP Mode
+* Start the WLAN in HostAP mode / 启动WLAN系统并工作在AP模式
+```
+    #include "net/wlan/wlan.h"  
+    #include "net/wlan/wlan_defs.h"  
+    #include "common/framework/net_ctrl.h"
+
+    net_sys_init();                  // prepare the lwip
+    net_sys_start(WLAN_MODE_HOSTAP); // start the wlan system
+```
+* Start AP in Open Mode / 开放模式
+```
+    uint8_t ssid[] = "TEST_AP";
+    uint8_t ssid_len = strlen((char *)ssid);
+
+    wlan_ap_set(ssid, ssid_len, NULL);
+    wlan_ap_disable();
+    wlan_ap_enable();
+```
+* Start AP in WPA/WPA2 Mode / 加密模式
+```
+    uint8_t ssid[] = "TEST_AP";
+    uint8_t ssid_len = strlen((char *)ssid);
+    uint8_t psk[] = "12345678";
+
+    wlan_ap_set(ssid, ssid_len, psk);
+    wlan_ap_disable();
+    wlan_ap_enable();
+```
+* Set/Get the work parameters / 设置/获取工作参数
+    * Set the work channel
+    * Get the work channel
+```
+    wlan_ap_config_t config = {0};
+    config.field = WLAN_AP_FIELD_CHANNEL;
+    config.u.channel = 6;
+    wlan_ap_set_config(&config);
+```
+
+```
+    wlan_ap_config_t config = {0};
+    config.field = WLAN_AP_FIELD_CHANNEL;
+    wlan_ap_get_config(&config);
+```
+* Get the number and information of connectted stations
+```
+    int num;
+    wlan_ap_sta_num(&num);
+```
+```
+    wlan_ap_stas_t stas;
+    stas.size = 5;			//最多获取5个已连接Station信息
+    stas.sta = malloc(stas.size * sizeof(wlan_ap_sta_t));
+    if (stas.sta == NULL) {
+        ……
+    }
+
+    if (wlan_ap_sta_info(&stas) == 0) {
+        ……					//处理获取的Station信息，实际获取Station个数为stas.num
+    }
+    free(stas.sta);
+```
+
+
+
+
