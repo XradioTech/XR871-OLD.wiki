@@ -33,6 +33,6 @@
 **(in Cygwin or Ubuntu terminal and execute the following commands one by one)**
 > cd project/bootloader/gcc  
 > make build_clean  
-> make lib -j4
-> make
+> make lib -j4  
+> make  
 > make install
