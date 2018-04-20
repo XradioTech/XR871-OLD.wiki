@@ -3,6 +3,7 @@
 * [PhoenixMC](#PhoenixMC)
 * [PhoenixMC_u](#PhoenixMC_u)
 * [efuse oem tool](#efuse-oem-tool)
+* [SecureCRT](#securecrt)
 -----
 ## PhoenixMC
 Windows版的刷机工具
@@ -52,5 +53,17 @@ efuse oem tool是提供给开发者在开发或者试产的时候烧录efuse内�
   - MAC - MAC地址，可重复烧录9次
   - User Area - OEM私有数据，可自行定义
 * 请参考[《XR871_OEM_API_User_Guide-CN》](https://github.com/XradioTech/XR871/blob/master/05_TOOLS/oem_tool_release.zip)
+-----
+## SecureCRT
+* Download SecureCRT from [https://www.vandyke.com/download/securecrt/download.html](https://www.vandyke.com/download/securecrt/download.html)
 
-
+* Configure SecureCRT Serial Session Options
+  * Configure serial parameters
+![com_config](https://github.com/XradioTech/XR871/wiki/images/comcfg.png)
+  * Configure new line mode
+![com_mode](https://github.com/XradioTech/XR871/wiki/images/com-mode.png)
+  * Configure logger
+![com_log](https://github.com/XradioTech/XR871/wiki/images/com-log.png)
+* Configure SecureCRT Global Options
+  * show chat window (Options->Global Options)
+![com_chat](https://github.com/XradioTech/XR871/wiki/images/com-chat.png)
