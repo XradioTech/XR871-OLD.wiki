@@ -56,7 +56,7 @@ efuse oem tool是提供给开发者在开发或者试产的时候烧录efuse内�
 -----
 ## SecureCRT
 * Download SecureCRT from [https://www.vandyke.com/download/securecrt/download.html](https://www.vandyke.com/download/securecrt/download.html)
-
+![securecrt](https://github.com/XradioTech/XR871/wiki/images/securecrt.png)
 * Configure SecureCRT Serial Session Options
   * Configure serial parameters
 ![com_config](https://github.com/XradioTech/XR871/wiki/images/comcfg.png)
