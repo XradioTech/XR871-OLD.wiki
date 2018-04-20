@@ -5,6 +5,7 @@
 * [Monitor Mode Guide / 监听模式](#monitor-mode)
 * [Airkiss & SmartConfig / 一键配网](#airkiss-smartconfig)
 * [Listen for WLAN Events / 监听网络事件](#listen-for-wlan-events)
+* [Reference Documents](#reference-documents)
 -----
 ## Station Mode
 * Start the WLAN in station mode by default / 默认启动Station模式   
@@ -334,3 +335,5 @@ int net_service_init(void)
 }
 ```
 
+## Reference Documents
+* [XR871_WiFi_Developer_Guide-CN.pdf](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_WiFi_Developer_Guide-CN.pdf)
