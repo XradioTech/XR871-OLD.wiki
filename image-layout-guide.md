@@ -58,6 +58,7 @@
         * 0x00000001 - for normal file
         * 0x00000002 - for XIP file
         * 0x00000011 - for compressed file
+
 ![image.cfg](https://github.com/XradioTech/XR871/wiki/images/image-cfg.png)
 ## XR871 Image Relationship
 ![image_relation](https://github.com/XradioTech/XR871/wiki/images/image-relation.png)
