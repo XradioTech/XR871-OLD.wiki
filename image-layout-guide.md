@@ -5,6 +5,7 @@
 * [XR871 Image Layout Elements](#xr871-image-layout-elements)
 * [XR871 Image Configuration File(image.cfg)](#xr871-image-configuration-file)
 * [XR871 Image Relationship](#xr871-image-relationship)
+* [XR871 Image Reference Documents](#xr871-image-reference-documents)
 -----
 ## XR871 Image Layout V1.0
 ![image_layout_v1.0](https://github.com/XradioTech/XR871/wiki/images/image-layout-v1.0.png)
@@ -60,3 +61,9 @@
 ![image.cfg](https://github.com/XradioTech/XR871/wiki/images/image-cfg.png)
 ## XR871 Image Relationship
 ![image_relation](https://github.com/XradioTech/XR871/wiki/images/image-relation.png)
+## XR871 Image Reference Documents
+* [XR871_Memory_Layout_Developer_Guide-CN.pdf](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_Memory_Layout_Developer_Guide-CN.pdf)
+* [XR871_Image_Developer_Guide-CN.pdf](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_Image_Developer_Guide-CN.pdf)lob/master/03_SDK/XR871_Memory_Layout_Developer_Guide-CN.pdf)
+* [XR871_Flash_Layout_Guide-CN.pdf](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_Flash_Layout_Guide-CN.pdf)
+* [XR871_Flash_Layout_Guide-CN-V1.1.pdf](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_Flash_Layout_Guide-CN-V1.1.pdf)
+* [XR871_OTA_Developer_Guide-CN.pdf](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_OTA_Developer_Guide-CN.pdf)
