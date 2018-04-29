@@ -1,7 +1,7 @@
 -------------
 # SDK Release Log
-* [SDK V1.2.0 Release Log](#sdk-v1-2-0-release-log)
-* [SDK V1.1.0 Release Log](#sdk-v1-1-0-release-log)
+* [SDK V1.2.0 Release Log](##sdk-v120-release-log)
+* [SDK V1.1.0 Release Log](##sdk-v110-release-log)
 -------------
 # SDK V1.2.0 Release Log
 * Download the sdk repositary and checkout to the release version V1.2.0
