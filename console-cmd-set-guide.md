@@ -3,7 +3,7 @@
 * [WLAN Mode Control](#wlan-mode-control-command-set) | [WLAN Station Control](#wlan-station-control-command-set) | [WLAN HostAP Control](#wlan-hostap-control-command-set)
 * [Ping](#ping) | [iPerf](#iperf) |  [SNTP](#sntp) | [nopoll](#nopoll)
 * [SmartLink](#smart-link) | [SmartConfig](#smart-config) | [Airkiss](#airkiss)
-* [Memory Access](#mem-access) | [ADC](#adc) | [CedarX](#cedarx)
+* [Memory Access](#memory-access) | [ADC](#adc) | [CedarX](#cedarx)
 * [OTA](#ota) | [PM](#power-management)
 ----
 ## Wlan Mode Control Command Set
