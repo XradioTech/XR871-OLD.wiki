@@ -32,11 +32,11 @@
     其中：0为flash的编号，固定写0，addr为想要播放的music文件在flash上的绝对地址，length为music文件长度
 2. 建议使用工具打包media.bin文件的时候自动生成flash_media_info.h的头文件信息，生成对应的宏定义，方便程序寻址调用，如：
 ```
-    #define FLASH_MEDIA_BIN_OFFS 0x????
-    #define FLASH_MEDIA_FILE1_OFFS   0x???
-    #define FLASH_MEDIA_FILE1_LENGTH 0x???
-    #define FLASH_MEDIA_FILE2_OFFS   0x???
-    #define FLASH_MEDIA_FILE2_LENGTH 0x???
-    #define FLASH_MEDIA_FILE3_OFFS   0x???
-    #define FLASH_MEDIA_FILE3_LENGTH 0x???
+    #define FLASH_MEDIA_BIN_OFFS     (64 + 0x????????)
+    #define FLASH_MEDIA_FILE1_OFFS   (FLASH_MEDIA_BIN_OFFS + 0x????????)
+    #define FLASH_MEDIA_FILE1_LENGTH (0x????????)
+    #define FLASH_MEDIA_FILE2_OFFS   (FLASH_MEDIA_BIN_OFFS + 0x????????)
+    #define FLASH_MEDIA_FILE2_LENGTH (0x????????)
+    #define FLASH_MEDIA_FILE3_OFFS   (FLASH_MEDIA_BIN_OFFS + 0x????????)
+    #define FLASH_MEDIA_FILE3_LENGTH (0x????????)
 ```
