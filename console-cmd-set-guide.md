@@ -384,10 +384,10 @@
    > ota http http://192.168.0.1/xr-system.img 
 
 ## Power Management
- * pm config l=<Test_Level> d=<Delay_ms>
+ * pm config l= &lt;Test_Level> d= &lt;Delay_ms> u= &lt;Buffer_len>
    > Description: set the level of pm operation termination.
    > - Test_Level: define in enum suspend_test_level_t 
-   > ```
+   `
    > enum suspend_test_level_t {  
    >      TEST_NONE,
    >      TEST_CORE,  
@@ -395,12 +395,14 @@
    >      TEST_DEVICES,  
    >      __TEST_AFTER_LAST
    > ;  
-   > ```
- * pm wk_timer <Seconds>
+   `
+
+ * pm wk_timer  &lt;Seconds>
    > Description: set the wakeup timer.  
    > Example:  
    > pm wk_timer 10
- * pm wk_io p=<Port_Num> m=<Mode>
+
+ * pm wk_io p= &lt;Port_Num> m= &lt;Mode> p= &lt;Pull>
    > Description: set the wakeup IO.  
    > - Port_Num: IO number, 0-9  
    > - Mode: wakeup mode,   
@@ -408,9 +410,11 @@
         - 1: positive edge   
         - 2: disable this port as wakeup io. 
    > Example:  
-   > pm wk_io 0 1
+   > pm wk_io p=2 m=0 p=1
+
  * pm wk_event
    > Description: get the wakeup event.  
+
  * pm sleep|standby|hibernation|poweroff|shutdown
    > Description: set the power mode and execute it immediately.  
    > Example:  
