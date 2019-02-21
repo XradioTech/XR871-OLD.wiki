@@ -6,21 +6,21 @@
 ----------
 ## mbedTLS的配置文件和打印 ##
 * ### mbedTLS的配置文件 ###
-可通过mbedTLS的配置文件，来配置、裁剪mbedTLS的功能，减少mbedTLS的资源占用。  
-（1）文件位置  
-配置文件在include/net/mbedtls/configs目录中。SDK选择的配置文件为config-xr-mini-cliserv.h。  
-（2）修改SDK配置文件  
-mbedTLS的配置文件需要在Makefile文件中修改。mbedTLS的Makefile文件在/src/net/mbedtls-2.2.0目录中，修改项为`CC_FLAGS += -DMBEDTLS_CONFIG_FILE='<config-xr-mini-cliserv.h>'`。一般不建议修改为其他配置文件。  
-（3）配置文件的修改  
+可通过mbedTLS的配置文件，来配置、裁剪mbedTLS的功能，减少mbedTLS的资源占用。
+（1）文件位置
+配置文件在include/net/mbedtls/configs目录中。SDK选择的配置文件为config-xr-mini-cliserv.h。
+（2）修改SDK配置文件
+mbedTLS的配置文件需要在Makefile文件中修改。mbedTLS的Makefile文件在/src/net/mbedtls-2.2.0目录中，修改项为`CC_FLAGS += -DMBEDTLS_CONFIG_FILE='<config-xr-mini-cliserv.h>'`。一般不建议修改为其他配置文件。
+（3）配置文件的修改 
 配置文件主要是通过添加或减去一些宏来配置mbedTLS的功能，比如支持的加解密算法、密钥协商算法、输入输出缓冲区大小等。config-xr-mini-cliserv.h配置文件所有的宏都来源于/include/net/mbedtls/config.h，该文件对每个宏都有详细的解释。也可参考链接：
-[https://www.rt-thread.org/document/site/submodules/mbedtls/docs/footprint-optimization-guide/  ](https://www.rt-thread.org/document/site/submodules/mbedtls/docs/footprint-optimization-guide/  )
-  
+[https://www.rt-thread.org/document/site/submodules/mbedtls/docs/footprint-optimization-guide/](https://www.rt-thread.org/document/site/submodules/mbedtls/docs/footprint-optimization-guide/)
+
 * ### 开mbedTLS打印   ###
-mbedTLS是以连接为单位，每条连接的资源都相互独立，比如打印函数、发送/接收函数、输入输出缓冲区等。故mbedTLS的每条连接都可以单独设置打印函数，但打印等级不能单独设置。  
+mbedTLS是以连接为单位，每条连接的资源都相互独立，比如打印函数、发送/接收函数、输入输出缓冲区等。故mbedTLS的每条连接都可以单独设置打印函数，但打印等级不能单独设置。
 （1）打开打印宏　　
-在include/net/mbedtls/configs/config-xr-mini-cliserv.h文件中，将宏`MBEDTLS_DEBUG_C`打开。　　
-（2）注册打印函数  
-在初始化一个mbedTLS连接时，调用`mbedtls_ssl_conf_dbg`为这条连接注册打印回调函数。`debug_function`为自己编写的打印函数.例如：  
+在include/net/mbedtls/configs/config-xr-mini-cliserv.h文件中，将宏`MBEDTLS_DEBUG_C`打开。
+（2）注册打印函数
+在初始化一个mbedTLS连接时，调用`mbedtls_ssl_conf_dbg`为这条连接注册打印回调函数。`debug_function`为自己编写的打印函数.例如：
 ```
 static void mbedtls_debug(void *ctx, int level,const char *file, int line, const char *str)
 {
@@ -84,7 +84,7 @@ mbedtls: ssl_tls.c:6854 <= write close notify
 (2) 握手阶段密钥协商算法计算速度慢，常见于ECDHE和ECDSA密钥协商算法，解决办法是在config-xr-mini-cliserv.h添加宏`#define MBEDTLS_ECP_NIST_OPTIM`，为每个 NIST 启用特定的实例，使相应曲线上的操作快 4 到 8 倍，缺点是 ROM 占用大。
 
 ----------
-## <h id="跳转到加密套件">如何配置合适的加密套件</h>  ## 
+## 如何配置合适的加密套件  ## 
 不同的加解密套件占用的资源不一样，比如内存占用和加解密时间占用，所以在客户端配置合适的加解密套件可以尽量减少资源的消耗。
 在配置客户端加解密套件前，必须要知道需要连接的服务器支持的加解密套件，可通过链接[https://www.ssllabs.com/ssltest/](https://www.ssllabs.com/ssltest/)测试并获取服务器的信息。
 
