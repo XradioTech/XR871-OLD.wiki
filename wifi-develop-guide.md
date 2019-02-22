@@ -1,5 +1,7 @@
 -----
 ## 目录
+* [示例工程](#示例工程)
+* [WLAN系统启动](#WLAN系统启动)
 * [Station Mode Guide / 基站模式](#station-mode)
 * [HostAP Mode Guide / AP模式](#hostap-mode)
 * [Monitor Mode Guide / 监听模式](#monitor-mode)
@@ -7,6 +9,18 @@
 * [Listen for WLAN Events / 监听网络事件](#listen-for-wlan-events)
 * [Reference Documents](#reference-documents)
 -----
+## 示例工程
+请参考sdk-code/project/wlan_demo
+## WLAN系统启动
+在wlan_demo工程中，网络系统加载流程如下：
+![wlan-sys-boot](https://github.com/XradioTech/XR871/wiki/images/wlan-sys-boot.png)
+网络系统加载过程中依次完成了以下几个重要的过程：
+1. 初始化系统消息队列，创建系统消息处理线程；
+1. 配置网络子系统硬件，加载网络子系统固件；
+1. 初始化DUCC服务，注册回调函数；
+1. 初始化TCP/IP协议栈；
+1. 创建netif网络接口并启动WLAN子系统任务；
+
 ## Station Mode
 * Start the WLAN in station mode by default / 默认启动Station模式   
   Note: in **project/common/framework/platform_init.c**  The function call flow is as follows:  
@@ -23,6 +37,7 @@ net_sys_init();               // prepare the lwip
 net_sys_start(WLAN_MODE_STA); // start the wlan system
 ```
 * Join an AP working in Open mode / 加入工作在开放模式的AP
+
 ```
 // ssid of the AP: TEST_AP
 // psk of the AP: no psk
@@ -33,6 +48,7 @@ wlan_sta_set(ssid, ssid_len, NULL);
 wlan_sta_enable();
 ```
 * Join an AP working in WPA/WPA2 mode / 加入工作在WPA/WPA2模式的AP
+
 ```
 // ssid of the AP: TEST_AP
 // psk of the AP: 12345678
@@ -44,6 +60,7 @@ wlan_sta_set(ssid, ssid_len, psk);
 wlan_sta_enable();
 ```
 * Join an AP working in WEP mode / 加入工作在WEP模式的AP
+
 ```
 // ssid of the AP: TEST_AP
 // the key0 of the AP: 1234567890
@@ -111,6 +128,7 @@ if (wlan_sta_enable()!= 0)
     > } wlan_sta_field_t;
     > ```
     the code example:
+
 ```
 wlan_sta_config_t config = {0};
 
@@ -139,6 +157,7 @@ printf("psk: %s\n", config.u.psk);
     > } wlan_sta_ap_t;
     > ```
     * do scan once
+
 ```
 wlan_sta_scan_once();
 
@@ -156,6 +175,7 @@ if (wlan_sta_scan_result(&results) == 0) {
 free(results.ap);
 ```
 * Connect/Disconnect AP / 连接或断开AP
+
 ```
 wlan_sta_disconnect();
 wlan_sta_connect();
@@ -169,17 +189,20 @@ wlan_sta_connect();
     > } wlan_sta_states_t;
     >```
     the example code:
+
 ```
 wlan_sta_states_t state;
 wlan_sta_state(&state);
 ```
 *  Get the connectted AP information / 获取已连接的AP的信息
+
 ```
 wlan_sta_ap_t ap_info = {0};
 wlan_sta_ap_info(&ap_info);
 ```
 ## HostAP Mode
 * Start the WLAN in HostAP mode / 启动WLAN系统并工作在AP模式
+
 ```
 #include "net/wlan/wlan.h"  
 #include "net/wlan/wlan_defs.h"  
@@ -189,6 +212,7 @@ net_sys_init();                  // prepare the lwip
 net_sys_start(WLAN_MODE_HOSTAP); // start the wlan system
 ```
 * Start AP in Open Mode / 开放模式
+
 ```
 uint8_t ssid[] = "TEST_AP";
 uint8_t ssid_len = strlen((char *)ssid);
@@ -198,6 +222,7 @@ wlan_ap_disable();
 wlan_ap_enable();
 ```
 * Start AP in WPA/WPA2 Mode / 加密模式
+
 ```
 uint8_t ssid[] = "TEST_AP";
 uint8_t ssid_len = strlen((char *)ssid);
@@ -210,6 +235,7 @@ wlan_ap_enable();
 * Set/Get the work parameters / 设置/获取工作参数
     * Set the work channel
     * Get the work channel
+
 ```
 wlan_ap_config_t config = {0};
 config.field = WLAN_AP_FIELD_CHANNEL;
@@ -222,7 +248,8 @@ wlan_ap_config_t config = {0};
 config.field = WLAN_AP_FIELD_CHANNEL;
 wlan_ap_get_config(&config);
 ```
-* Get the number and information of connectted stations
+* Get the number and information of connected stations
+
 ```
 int num;
 wlan_ap_sta_num(&num);
@@ -242,16 +269,19 @@ free(stas.sta);
 ```
 ## Monitor Mode
 * Register the data input callback for monitor mode / 注册数据接收回调
+
 ```
 #include "smartlink/sc_assistant.h"
 
 int sc_assistant_monitor_register_rx_cb(struct netif *nif, wlan_monitor_rx_cb cb);
 ```
 the callback prototype as follows:
+
 ```
 void monitor_data_callback(uint8_t *data, uint32_t len, void *info);
 ```
 * Register the channel switching callback for monitor mode / 注册信道切换回调
+
 ```
 int sc_assistant_monitor_register_sw_ch_cb(struct netif *nif,
                                            sc_assistant_monitor_sw_ch_cb cb,
@@ -259,6 +289,7 @@ int sc_assistant_monitor_register_sw_ch_cb(struct netif *nif,
                                            unsigned int timerout);
 ```
 * Start monitor mode / 启动监听模式
+
 ```
 #include "net/wlan/wlan.h"  
 #include "net/wlan/wlan_defs.h"  
@@ -268,6 +299,7 @@ net_sys_init();                  // prepare the lwip
 net_sys_start(WLAN_MODE_MONITOR); // start the wlan system
 ```
 or calling net_mode_switch() when the wlan subsystem already works
+
 ```
 net_switch_mode(WLAN_MODE_MONITOR);
 ```
