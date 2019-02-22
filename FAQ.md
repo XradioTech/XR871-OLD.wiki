@@ -10,4 +10,5 @@
 ----
 ## Questions for the errors in run-time system
 * [Q: How to debug CPU exceptions?](./How-to-debug-CPU-exceptions)
+* [Q: How to debug memory?](./How-to-debug-memory)
 * [Q: How to play music in Flash?](./How-to-play-music-in-flash)
