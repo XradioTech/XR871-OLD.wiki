@@ -60,7 +60,7 @@
    > - net sta get ptk_rekey
    > - net sta get scan_ssid
   
- * net enable/disable
+ * net sta enable/disable
    > Description: after setting the operating parameters, the workstation devices must be enabled before these parameters can take effect.
 
  * net sta scan once
