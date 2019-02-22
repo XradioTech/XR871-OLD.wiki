@@ -1,11 +1,11 @@
 -----
 ## 目录
-* [OTA升级原理](# OTA升级原理)
-* [接口说明](#接口说明)
-* [使用示例](#使用示例)
-* [XR871 OTA Reference Documents](#XR871 OTA Reference Documents)
+* [OTA Update Introduce](#OTA-Update-Introduce)
+* [API Detail](#API-Detail)
+* [Usage Example](#Usage-Example)
+* [XR871 OTA Reference Documents](#XR871-OTA-Reference-Documents)
 -----
-## OTA升级原理
+## OTA Update Introduce
 SDK中的OTA方案通过对两个Image区域进行乒乓操作实现对固件的升级，两个Image区域如下图所示
 ![OTA-image](https://github.com/XradioTech/XR871/wiki/images/OTA-image.png)
 两个Image区域大小相同，均为Image size。Image size应该大于或等于实际固件的大小。此外，Image区域应该与Flash可擦除块对齐。Image区域一的数据与实际固件数据相同，前Boot size大小的区域为Bootloader。Image区域二的前Boot size大小的区域为Boot config。Boot size之后区域的数据与实际固件数据相同（即Image区域二中没有Bootloader，对应位置为Boot config）。因此OTA升级时，Bootloader不变，始终加载Image区域一的Bootloader。Bootloader之后的数据将会在每次OTA升级成功后交替加载两个区域的固件数据。
@@ -66,7 +66,7 @@ OTA protocol表示OTA升级时下载固件的协议。
     >} ota_verify_t;
     > ```
 
-## 接口说明
+## API Detail
 下面对OTA模块提供的接口进行简要说明：
 1. 初始化OTA模块。
 输入参数param为初始化参数结构体指针，初始化参数可通过Image模块提供的接口image_get_ota_param()获得。
@@ -129,7 +129,7 @@ OTA protocol表示OTA升级时下载固件的协议。
     >void ota_reboot(void);
     > ```
 
-## 使用示例
+## Usage Example
 * **系统启动**
 下面是系统启动时Bootloader中调用OTA模块接口的例子：
 

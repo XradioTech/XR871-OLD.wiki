@@ -1,7 +1,7 @@
 -----
 ## 目录
-* [示例工程](#示例工程)
-* [WLAN系统启动](#WLAN系统启动)
+* [demo project](#demo-project)
+* [WLAN sys boot](#WLAN-sys-boot)
 * [Station Mode Guide / 基站模式](#station-mode)
 * [HostAP Mode Guide / AP模式](#hostap-mode)
 * [Monitor Mode Guide / 监听模式](#monitor-mode)
@@ -9,9 +9,11 @@
 * [Listen for WLAN Events / 监听网络事件](#listen-for-wlan-events)
 * [Reference Documents](#reference-documents)
 -----
-## 示例工程
+
+## demo project
 请参考sdk-code/project/wlan_demo
-## WLAN系统启动
+
+## WLAN sys boot
 在wlan_demo工程中，网络系统加载流程如下：
 ![wlan-sys-boot](https://github.com/XradioTech/XR871/wiki/images/wlan-sys-boot.png)
 网络系统加载过程中依次完成了以下几个重要的过程：
