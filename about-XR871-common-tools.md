@@ -8,7 +8,7 @@
 ## PhoenixMC
 Windows版的刷机工具
 
-![PhoenixMC](https://github.com/XradioTech/XR871/wiki/images/phoenixmc.png)
+![PhoenixMC](./images/phoenixmc.png)
 * 串口设置 - 设置COM端口及波特率
 * 选择固件 - 选择XR871的软件镜像
 * 升级固件 - 点击开始升级
@@ -34,7 +34,7 @@ Ubuntu版的命令行刷机工具，该工具基于命令行，通过Settings.in
     - bLogLevel - log记录等级
 * help内容
 也可通过单项指定参数来刷机
-![phoenixmc_u_help](https://github.com/XradioTech/XR871/wiki/images/phoenixmc_u_help.png)
+![phoenixmc_u_help](./images/phoenixmc_u_help.png)
 * 请参考[《XR871_phoenixMC_u_User_Guide-CN.pdf》](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_phoenixMC_u_User_Guide-CN.pdf)
 -----
 ## efuse oem tool
@@ -42,7 +42,7 @@ efuse oem tool是提供给开发者在开发或者试产的时候烧录efuse内�
 * 该工具基于UART接口和SDK软件模块efpg，代码位置在sdkcode/src/efgp
 * 该工具是一个demo工具，不提供批量量产功能
 * **该工具包提供oem_api.lib供用户基于此协议开发自己的生产工具**
-![efuse_oem_tool](https://github.com/XradioTech/XR871/wiki/images/efuse_oem_tool.png)
+![efuse_oem_tool](./images/efuse_oem_tool.png)
 * 烧写内容
   - 串口 - 选择PC连接的COM口，波特率设置为115200
   - 秘钥 - efpg传输协议的加密key，与efpg.c中efpg_start传入的key保持一致
@@ -56,14 +56,14 @@ efuse oem tool是提供给开发者在开发或者试产的时候烧录efuse内�
 -----
 ## SecureCRT
 * Download SecureCRT from [https://www.vandyke.com/download/securecrt/download.html](https://www.vandyke.com/download/securecrt/download.html)
-![securecrt](https://github.com/XradioTech/XR871/wiki/images/securecrt.png)
+![securecrt](./images/securecrt.png)
 * Configure SecureCRT Serial Session Options
   * Configure serial parameters
-![com_config](https://github.com/XradioTech/XR871/wiki/images/comcfg.png)
+![com_config](./images/comcfg.png)
   * Configure new line mode
-![com_mode](https://github.com/XradioTech/XR871/wiki/images/com-mode.png)
+![com_mode](./images/com-mode.png)
   * Configure logger
-![com_log](https://github.com/XradioTech/XR871/wiki/images/com-log.png)
+![com_log](./images/com-log.png)
 * Configure SecureCRT Global Options
   * show chat window (Options->Global Options)
-![com_chat](https://github.com/XradioTech/XR871/wiki/images/com-chat.png)
+![com_chat](./images/com-chat.png)

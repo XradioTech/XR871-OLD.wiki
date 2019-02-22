@@ -9,5 +9,5 @@
 ## Questions for configuring the project
 ----
 ## Questions for the errors in run-time system
-* [Q: How to debug CPU exceptions?](https://github.com/XradioTech/XR871/wiki/How-to-debug-CPU-exceptions)
-* [Q: How to play music in Flash?](https://github.com/XradioTech/XR871/wiki/How-to-play-music-in-flash)
+* [Q: How to debug CPU exceptions?](./How-to-debug-CPU-exceptions)
+* [Q: How to play music in Flash?](./How-to-play-music-in-flash)

@@ -8,9 +8,9 @@
 * [XR871 Image Reference Documents](#xr871-image-reference-documents)
 -----
 ## XR871 Image Layout V1.0
-![image_layout_v1.0](https://github.com/XradioTech/XR871/wiki/images/image-layout-v1.0.png)
+![image_layout_v1.0](./images/image-layout-v1.0.png)
 ## XR871 Image Layout V2.0
-![image_layout_v2.0](https://github.com/XradioTech/XR871/wiki/images/image-layout-v2.0.png)
+![image_layout_v2.0](./images/image-layout-v2.0.png)
 ## XR871 Image Layout Elements
 * **Bootloader**  
   Bootloader is used to load the app.bin of image0 into ram and execute the entry handler of application.  
@@ -59,9 +59,9 @@
         * 0x00000002 - for XIP file
         * 0x00000011 - for compressed file
 
-![image.cfg](https://github.com/XradioTech/XR871/wiki/images/image-cfg.png)
+![image.cfg](./images/image-cfg.png)
 ## XR871 Image Relationship
-![image_relation](https://github.com/XradioTech/XR871/wiki/images/image-relation.png)
+![image_relation](./images/image-relation.png)
 ## XR871 Image Reference Documents
 * [XR871_Memory_Layout_Developer_Guide-CN.pdf](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_Memory_Layout_Developer_Guide-CN.pdf)
 * [XR871_Image_Developer_Guide-CN.pdf](https://github.com/XradioTech/XR871/blob/master/03_SDK/XR871_Image_Developer_Guide-CN.pdf)
