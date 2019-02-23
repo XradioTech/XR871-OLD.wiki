@@ -301,34 +301,79 @@
 	$ drv adc deinit  
 
 ## CedarX
- * cedarx create
- * cedarx destroy
-   > Description: Create/Destroy the music player.   
- * cedarx play
- * cedarx stop
- * cedarx pause
-   > Description: play or stop the playing task.   
- * cedarx seturl \<url>
-   > Description: set the URL of the music file.  
-   > Example:  
-   > cedarx seturl file://music/01.mp3
-
- * cedarx getpos
-   > Description: get the timestamp of the currently playing music.  
- * cedarx seek \<timestamp>
-   > Description: set the timestamp of the currently playing music.  
-   > Example:  
+### 命令操作
+ * 创建播放器
+   > 命令: cedarx create<br>
+ * 销毁播放器
+   > 命令: cedarx destroy
+ * 播放
+   > 命令: cedarx play
+ * 停止
+   > 命令: cedarx stop<br>
+   > 描述: 停止后，需要设置播放地址才可使用播放命令重新播放。
+ * 暂停
+   > 命令: cedarx pause<br>
+   > 描述: 暂停后，使用播放命令即可继续播放。
+ * 设置播放地址
+   > 命令: cedarx seturl \<url><br>
+   > 描述: 根据sdk中Platform_init的设置，可以支持本地音频和网络音频。网络播放需要先完成网络连接<br>
+   > 举例:<br>
+   > cedarx seturl file://music/01.mp3<br>
+   > cedarx seturl http://192.168.51.1/music/01.mp3<br>
+ * 获得当前播放位置
+   > 命令: cedarx getpos<br>
+   > 描述: 以时间戳的形式，获得当前播放音频的位置，时间戳单位为ms.<br>
+ * 设置播放位置
+   > 命令: cedarx seek \<timestamp><br>
+   > 描述: 以时间戳的形式，设置当前播放音频的位置，时间戳单位为ms.<br>
+   > 举例: 设置从6秒处开始播放<br>
    > cedarx seek 6000
- * cedarx setvol \<volume>
-   > Description: set the volume.  
-   > Example:  
-   > cedarx setvol {0-31}
- * cedarx rec \<url>
-   > Description: start the recorder and save the audio data into a file.
-   > Example:  
-   > cedarx rec file://record/wechat.amr 
- * cedarx end
-   > Description: stop the recorder.
+ * 设置播放音量
+   > 命令：cedarx setvol \<volume><br>
+   > 描述: volume的取值为0~31, 当前仅对默认的Speak模式有效.<br>
+   > 举例:  
+   > cedarx setvol 19
+ * 开始录音
+   > 命令: cedarx rec \<url><br>
+   > 描述: 创建录音器，开始录音，把声音数据保存到指定位置.<br>
+   > 举列:<br>
+   > cedarx rec file://record/wechat.amr<br>
+ * 停止录音
+   > 命令: cedarx end<br>
+   > 描述: 停止录音，并销毁录音器
+ * 输出CedarX版本信息
+   > 命令: cedarx version
+### 示例
+ * 播放音频文件
+   > cedarx create #创建播放器<br>
+   > cedarx seturl file://01.mp3 #设置音频文件地址，如果是网络地址，需要先完成网络连接操作<br>
+   > cedarx play #开始播放，正常情况下有声音输出<br>
+ * 更换歌曲播放
+   > #在进行播放音频文件的状态下 <br>
+   > cedarx stop #停止当前歌曲播放 <br>
+   > cedarx seturl file://02.mp3 #设置新的音频文件地址<br>
+   > cedarx play #开始播放，正常情况下有声音输出 <br>
+   > #注意：在当前歌曲完成播放的情况下，要重新播放同一个或另一个音频文件，同样需要进行上述操作。
+ * 暂停和播放
+   > #在进行播放音频文件的状态下 <br>
+   > cedarx pause #暂停播放，声音停止<br>
+   > cedarx play  #在暂停的位置继续播放，再次有声音输出<br>
+ * 获取播放位置和设置播放位置  
+   > #在进行播放音频文件的状态下 <br>
+   > cedarx getpos #打印输出播放音频文件的当前播放时间位置，例如：\<ACK> 200 played time: 7143 ms <br>
+   > cedarx seek 6000 #在6000ms的位置播放
+ * 设置播放时的音量
+   > #在进行播放音频文件的状态下 <br>
+   > cedarx setvol 18 #立刻有音量大小的变化，当前仅对默认的Speak模式有效
+ * 销毁播放器
+   > #在创建了播放器的情况下<br>
+   > cedarx destory
+ * 录音
+   > #录音过程与播放无关<br>
+   > #rec命令包括了创建录音器、开始录音的操作<br>
+   > #end命令包括停止录音、销毁录音器操作<br>
+   > cedarx rec file://record.amr #输入此命令后，即可进行录音。<br>
+   > cedarx end #完成录音，在rec指定的地址存有录音文件，可使用播放器重放<br>
 
 ## OTA
  * ota file \<url>
