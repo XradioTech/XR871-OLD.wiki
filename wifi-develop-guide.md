@@ -15,7 +15,7 @@
 
 ## WLAN sys boot
 在wlan_demo工程中，网络系统加载流程如下：
-![wlan-sys-boot](https://github.com/XradioTech/XR871/wiki/images/wlan-sys-boot.png)
+![wlan-sys-boot](./images/wlan-sys-boot.png)
 网络系统加载过程中依次完成了以下几个重要的过程：
 1. 初始化系统消息队列，创建系统消息处理线程；
 1. 配置网络子系统硬件，加载网络子系统固件；

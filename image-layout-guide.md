@@ -72,13 +72,13 @@
   If the bin files are overlapped, mkimage tool will generate an “image_auto_cal.cfg” file(default in /image/xr871/) after calculation.User can use it instead of the old one.Please pay attention if the whole size of bin files is bigger than start address of OTA area.In that case, mkimage tool will not generat the “image_auto_cal.cfg” file, and user need to fix image layout by itself.
   如果bin文件出现了互相重叠的情况，打包工具会进行自动计算，然后生成一个“image_auto_cal.cfg”文件（默认位置在工程目录/image/xr871/下），用户可以直接使用该cfg文件重新进行打包。需要注意的是，如果全部的bin文件在经过自动计算后，其大小依然超过OTA area的起始地址，则不会生成“image_auto_cal.cfg”文件。此时，用户重新规划flash布局，并手动进行cfg文件的修改。
 
-![image-overlapped](https://github.com/XradioTech/XR871/wiki/images/image-overlapped.png)
+![image-overlapped](./images/image-overlapped.png)
 
 * **Set User cfg File**
   The project default uses one cfg file in /appos/project/image_cfg/xr871/.If user want to use its own cfg file, just add the path of user own cfg file in /gcc/Makefile of using project.
   项目工程在默认时使用的cfg文件是/appos/project/image_cfg/xr871/路径下的某个cfg文件，如果用户想要使用自己修改的cfg文件，可以在对应的项目工程目下的/gcc/Makefile中添加自定义cfg路径。
 
-![set-user-cfg-file](https://github.com/XradioTech/XR871/wiki/images/set-user-cfg-file.png)
+![set-user-cfg-file](./images/set-user-cfg-file.png)
 ## XR871 Image Relationship
 ![image_relation](./images/image-relation.png)
 ## XR871 Image Reference Documents
