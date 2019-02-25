@@ -61,7 +61,7 @@ cedarx支持版本：1.2.2及以上。
 
 -----
 
-##实现说明
+## 实现说明
 
 目前在platform_init.c里实现了弱函数platform_cedarx_init，该函数列出了所有的音频播放功能的选择接口，且通过注释代码的方式默认只选择了部分播放功能。
 开发板初始化函数platform_init会调用到platform_cedarx_init，而因为platform_init.c里的platform_cedarx_init函数被定义为一个弱函数，即如果外部没有定义实现函数platform_cedarx_init，platform_init会调用到platform_init.c里的弱函数platform_cedarx_init；如果外部定义实现了函数platform_cedarx_init，platform_init就会去调用外部的platform_cedarx_init。
