@@ -17,7 +17,7 @@
     * [Audio Developer Guide](./Audio-Developer-Guide)
         * [Audio Player Function Select Guide](./Audio-Player-Function-Select-Guide)
         * [Audio Recorder Function Select Guide](./Audio-Recorder-Function-Select-Guide)
-    * [OTA Developer Guide](./OTA-Developer-guide)
+    * [FOTA Developer Guide](./FOTA-Developer-guide)
     * [PM Developer Guide*](./pm-develop-guide)
     * [XIP Developer Guide](./xip-guide)
     * [FLASH Developer Guide*](./flash-develop-guide)

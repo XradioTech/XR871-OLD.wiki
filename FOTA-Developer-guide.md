@@ -6,7 +6,7 @@
 * [XR871 OTA Reference Documents](#XR871-OTA-Reference-Documents)
 -----
 ## OTA Update Introduce
-SDK中的OTA方案通过对两个Image区域进行乒乓操作实现对固件的升级，两个Image区域如下图所示
+FOTA(Firmware Over The Air,空中固件升级,以下简称OTA)是从服务器上下载软件到本地，由本地完成软件版本的升级。SDK中的OTA方案通过对两个Image区域进行乒乓操作实现对固件的升级，两个Image区域如下图所示
 ![OTA-image](./images/OTA-image.png)
 两个Image区域大小相同，均为Image size。Image size应该大于或等于实际固件的大小。此外，Image区域应该与Flash可擦除块对齐。Image区域一的数据与实际固件数据相同，前Boot size大小的区域为Bootloader。Image区域二的前Boot size大小的区域为Boot config。Boot size之后区域的数据与实际固件数据相同（即Image区域二中没有Bootloader，对应位置为Boot config）。因此OTA升级时，Bootloader不变，始终加载Image区域一的Bootloader。Bootloader之后的数据将会在每次OTA升级成功后交替加载两个区域的固件数据。
 系统启动时，加载Image区域一的Bootloader，Bootloader根据Boot config的记录，判断后续加载哪个Image区域的固件数据。
