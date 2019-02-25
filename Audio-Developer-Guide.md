@@ -27,6 +27,7 @@ player_app和recorder_app模块是对XPlayer播放模块和XRecord录音模块�
 | function  | detail |
 | :-------- | :--------|
 | player_create();  | 声明：player_base * player_create();<br>目的：创建一个播放器实体 <br>参数： 无<br>返回值：播放器实体|
+
 其中播放器实体player_base包含了该播放器支持的操作方法，用户可利用这些操作方法进行音频播放、暂停、停止等操作，结构体定义如下：
 
 ```
@@ -80,6 +81,7 @@ typedef struct player_base
 | function  | detail |
 | :-------- | :--------|
 | recorder_create();  | 声明：recorder_base *recorder_create();<br>目的：创建一个录音器实体 <br>参数： 无<br>返回值：录音器实体|
+
 其中录音器实体recorder_base包含了该录音器支持的操作方法，用户可利用这些操作方法进行录音，结构体定义如下：
 
 ```
@@ -99,9 +101,9 @@ struct recorder_base
 
 -----
 
-##使用说明
+## 使用说明
 
-###播放使用说明
+### 播放使用说明
 请参考evb_audio工程或example/player工程。
-###录音使用说明
+### 录音使用说明
 请参考example/record工程
