@@ -233,22 +233,34 @@
  * net smartlink set_airkiss_key \<key>
  * net smartlink set_smartconfig_key \<key>
    > Description: set the key used for smartconfig or airkiss.  
+   > Note: if we want to set key, we have to execute set key command before "net smartlink start" command, and the key must be 16 characters.
+   > Example:  
+   > - net smartlink set_airkiss_key 1234567812345678
+   > - net smartlink start
 
 ## Smart Config
  * net smartconfig start
    > Description: start a SmartConfig task.  
  * net smartconfig stop
    > Description: stop the running smartconfig task.  
- * net smartconfig set_smartconfig_key \<key>
+ * net smartconfig set_key \<key>
    > Description: set the key used for smartconfig.  
+   > Note: if we want to set key, we have to execute set key command before "net smartconfig start" command, and the key must be 16 characters.
+   > Example:  
+   > - net smartconfig set_key 1234567812345678
+   > - net smartconfig start
 
 ## Airkiss
  * net airkiss start
    > Description: start a airkiss task.  
  * net airkiss stop
    > Description: stop the running airkiss task.  
- * net airkiss set_airkiss_key \<key>
+ * net airkiss set_key \<key>
    > Description: set the key used for airkiss.  
+   > Note: if we want to set key, we have to execute set key command before "net airkiss start" command, and the key must be 16 characters.
+   > Example:  
+   > - net airkiss set_key 1234567812345678
+   > - net airkiss start
 
 ## Memory Access
  * mem r8 \<addr> \<len>
@@ -259,14 +271,14 @@
  * mem w32 \<addr> \<data>
    > Description: Read or write memory with 8/16/32 bit width.   
    > Example:  
-   > $mem r32 0x40050000 64  
+   > $mem r32 0x4000B008 64  
     address          0        4        8        C  
-    40050000: 77777777 77777777 07777777 00000000  
-    40050010: 00000000 55555555 00001555 00000000  
-    40050020: 00000000 55552222 77777777 00000000  
-    40050030: 00000000 00000000 5555ff55 00000000  
-   > $ mem w32 0x40050000 0x55aa  
-    write 0x000055aa -> 0x40050000
+    4000b008: 00000000 00000000 00010003 00000000  
+    4000b018: 00000000 00000000 00001000 00000000  
+    4000b028: 00003030 00000000 00000000 00000000  
+    4000b038: 00000000 00000000 00000000 6f0f6f0f  
+   > $ mem w32 0x4000B008 0x55aa  
+    write 0x000055aa -> 0x4000B008  
 
 ## ADC
  * drv adc init f=\<first-delay>
